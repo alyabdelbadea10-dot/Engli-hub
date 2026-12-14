@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexicon v11 — C1 / IELTS Band 8+ English Mastery Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .flashcard-perspective { perspective: 1200px; }
+        .flashcard-inner {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+        .flashcard-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flashcard-back { transform: rotateY(180deg); }
+        @keyframes pulse-rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .recording-dot { animation: pulse-rec 1.1s infinite; }
+    </style>
+</head>
+<body class="bg-[#FAF8F5] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Header & 6-Module Navigation -->
+    <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-stone-200 dark:border-slate-800 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight font-serif text-slate-900 dark:text-white">Lexicon</h1>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-200">v11 • C1 / Band 8+</span>
+                                <span id="loadedBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">210 Expressions Loaded</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                All-in-One English Mastery Suite • <span id="headerStatsSummary" class="font-semibold text-teal-700 dark:text-teal-400">210 Entries</span>
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleDarkMode()" class="lg:hidden p-2.5 rounded-xl bg-stone-100 dark:bg-slate-800" aria-label="Toggle theme">
+                        <span id="mobileThemeIcon">🌙</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                        <span>🔥</span>
+                        <span id="headerStreakText">1d Streak</span>
+                    </div>
+                    <button type="button" onclick="toggleDarkMode()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                        <span id="desktopThemeIcon">🌙</span>
+                        <span id="desktopThemeLabel">Dark</span>
+                    </button>
+                    <button type="button" onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-bold transition" title="Export backup JSON">
+                        <span>⬇️ Export</span>
+                    </button>
+                    <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer transition" title="Import backup JSON">
+                        <span>⬆️ Import</span>
+                        <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="openBulkModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-xs transition">
+                        <span>✨ Bulk Paste</span>
+                    </button>
+                    <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs transition">
+                        <span>+ Add Expression</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6-Module Navigation Tabs -->
+            <nav aria-label="Suite Modules" class="mt-3 pt-2.5 border-t border-stone-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" id="tabBtn_dashboard" onclick="switchTab('dashboard')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📊 Dashboard &amp; Workout</button>
+                <button type="button" id="tabBtn_expressions" onclick="switchTab('expressions')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📚 Expressions &amp; Recall Lab</button>
+                <button type="button" id="tabBtn_listening" onclick="switchTab('listening')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🎧 Listening &amp; Shadowing</button>
+                <button type="button" id="tabBtn_reading" onclick="switchTab('reading')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">📰 Active Reading</button>
+                <button type="button" id="tabBtn_grammar" onclick="switchTab('grammar')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🏛️ C1 Grammar Vault</button>
+                <button type="button" id="tabBtn_studio" onclick="switchTab('studio')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">🎙️ Speaking &amp; Writing Studio</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 1: DASHBOARD & DAILY 15-MINUTE WORKOUT                         -->
+        <!-- ===================================================================== -->
+        <section id="section_dashboard" class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4">
+                    <span class="text-xs font-bold uppercase text-slate-400">Daily Streak</span>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1" id="kpiStreak">1 Day 🔥</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4">
+                    <span class="text-xs font-bold uppercase text-slate-400">Total Expressions</span>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-teal-700 dark:text-teal-400 mt-1" id="kpiTotal">210</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4">
+                    <span class="text-xs font-bold uppercase text-slate-400">Due for SRS Review</span>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1" id="kpiDue">210</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4">
+                    <span class="text-xs font-bold uppercase text-slate-400">Mastered</span>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="kpiMastered">0</div>
+                </div>
+            </div>
+
+            <!-- Guided 4-Step Daily 15-Min Workout -->
+            <div class="rounded-3xl bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 text-white p-6 sm:p-8 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-bold uppercase tracking-wider" id="workoutProgressBadge">⚡ 0 / 4 Steps Done Today</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif">Daily 15-Minute Band 8+ Workout</h2>
+                        <p class="text-sm text-teal-100/90">5 SRS Flashcards + 2 Dictation Drills + 1 Reading Cloze + 1 Speaking/Synthesis Task.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="resetWorkoutToday()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold transition">Reset Today</button>
+                        <button type="button" onclick="launchWorkoutStep()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md transition">Launch Next Step →</button>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-200 mb-1">
+                                <span>STEP 1 (4 MIN)</span>
+                                <input type="checkbox" id="wStep_0" onchange="toggleWorkoutStep(0)" class="w-4 h-4 accent-amber-400 cursor-pointer" aria-label="Step 1">
+                            </div>
+                            <h3 class="font-bold text-base">5 SRS Flashcards</h3>
+                            <p class="text-xs text-teal-100/80 mt-1">Flip &amp; self-grade due expressions with Meaning + Usage.</p>
+                        </div>
+                        <button type="button" onclick="openLabView('flashcards')" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Open SRS Cards</button>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-200 mb-1">
+                                <span>STEP 2 (4 MIN)</span>
+                                <input type="checkbox" id="wStep_1" onchange="toggleWorkoutStep(1)" class="w-4 h-4 accent-amber-400 cursor-pointer" aria-label="Step 2">
+                            </div>
+                            <h3 class="font-bold text-base">2 Dictation Drills</h3>
+                            <p class="text-xs text-teal-100/80 mt-1">Listen at 1.0x/0.75x and verify word-by-word accuracy.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('listening')" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Open Listening</button>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-200 mb-1">
+                                <span>STEP 3 (3 MIN)</span>
+                                <input type="checkbox" id="wStep_2" onchange="toggleWorkoutStep(2)" class="w-4 h-4 accent-amber-400 cursor-pointer" aria-label="Step 3">
+                            </div>
+                            <h3 class="font-bold text-base">1 Reading Cloze</h3>
+                            <p class="text-xs text-teal-100/80 mt-1">Complete fill-in-the-blank target phrases in C1 passages.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('reading')" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Open Reading</button>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-teal-200 mb-1">
+                                <span>STEP 4 (4 MIN)</span>
+                                <input type="checkbox" id="wStep_3" onchange="toggleWorkoutStep(3)" class="w-4 h-4 accent-amber-400 cursor-pointer" aria-label="Step 4">
+                            </div>
+                            <h3 class="font-bold text-base">Speaking / Synthesis</h3>
+                            <p class="text-xs text-teal-100/80 mt-1">Timed Part 2/3 response or 4-phrase paragraph synthesis.</p>
+                        </div>
+                        <button type="button" onclick="switchTab('studio')" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Open Studio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Built-In Daily Routine Coach Widget (Morning Brisk Walk + 3:00 PM - 9:00 PM Shift) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-100 dark:border-slate-800 pb-3">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300">🧭 Built-In Daily Routine Coach</span>
+                        <h3 class="text-lg sm:text-xl font-bold font-serif mt-1">15-Minute Workout Around Your Morning Brisk Walk &amp; 3:00 PM – 9:00 PM Shift</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="routineSlotTabs">
+                        <button type="button" onclick="setRoutineSlot('morning')" id="rSlot_morning" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🌅 Morning Walk &amp; Pre-Shift</button>
+                        <button type="button" onclick="setRoutineSlot('shift')" id="rSlot_shift" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🚑 3:00 PM – 9:00 PM Shift</button>
+                        <button type="button" onclick="setRoutineSlot('winddown')" id="rSlot_winddown" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🌙 Post-Shift Wind-Down</button>
+                    </div>
+                </div>
+                <div id="routineCoachBody" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- Heatmaps & Dormant Phrase Radar -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-4">
+                    <h3 class="font-bold text-lg font-serif">4-Skills Practice Heatmap</h3>
+                    <div id="fourSkillsHeatmap" class="space-y-3"></div>
+                    <div class="pt-3 border-t border-stone-100 dark:border-slate-800 flex flex-wrap gap-2">
+                        <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 text-xs font-bold">⬇️ Export JSON</button>
+                        <label class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 text-xs font-bold cursor-pointer">
+                            ⬆️ Import JSON
+                            <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                    <h3 class="font-bold text-lg font-serif">Topic Balance Heatmap</h3>
+                    <div id="topicBalanceHeatmap" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-lg font-serif">📡 Dormant Phrase Radar</h3>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">Untouched</span>
+                        </div>
+                        <div id="dormantRadarContainer" class="space-y-2"></div>
+                    </div>
+                    <button type="button" onclick="openLabView('blitz')" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">⚡ Start 5-Second Retrieval Blitz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 2: EXPRESSIONS, COLLOCATIONS & ACTIVE RECALL LAB               -->
+        <!-- ===================================================================== -->
+        <section id="section_expressions" class="hidden space-y-5">
+            <!-- Toolbar & Sub-Mode Switcher -->
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-slate-800 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="labBtn_grid" onclick="setLabMode('grid')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">🗂️ Expression Vault (<span id="gridBtnCount">210</span>)</button>
+                        <button type="button" id="labBtn_flashcards" onclick="setLabMode('flashcards')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">🃏 3D SRS Flashcards</button>
+                        <button type="button" id="labBtn_blitz" onclick="setLabMode('blitz')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">⏱️ 5-Sec Retrieval Blitz</button>
+                        <button type="button" id="labBtn_collocations" onclick="setLabMode('collocations')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">🔗 Collocations &amp; Word Family</button>
+                        <button type="button" id="labBtn_cloze" onclick="setLabMode('cloze')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">🎯 Trap Distractor Cloze</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500" id="filteredCountBadge">Showing 210 of 210 entries</span>
+                        <button type="button" onclick="restoreAll210Defaults()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition">↺ Restore All 210 Default Entries</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-6 relative">
+                        <input type="text" id="exprSearchInput" oninput="renderExpressionsModule()" placeholder="Search all 210 phrases, meanings, usage examples, or numbers..." class="w-full pl-4 pr-9 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm outline-none focus:border-teal-600">
+                        <button type="button" onclick="document.getElementById('exprSearchInput').value=''; renderExpressionsModule();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs" aria-label="Clear">✕</button>
+                    </div>
+                    <div class="md:col-span-3">
+                        <select id="exprTopicSelect" onchange="renderExpressionsModule()" aria-label="Filter by category" class="w-full px-3 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-xs sm:text-sm font-semibold outline-none">
+                            <option value="All">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <select id="exprStatusSelect" onchange="renderExpressionsModule()" aria-label="Filter by mastery status" class="w-full px-3 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-xs sm:text-sm font-semibold outline-none">
+                            <option value="All">All Statuses</option>
+                            <option value="New">New</option>
+                            <option value="Practicing">Practicing</option>
+                            <option value="Mastered">Mastered</option>
+                            <option value="Due">Due for Review</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab Workspace -->
+            <div id="labWorkspace"></div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 3: LISTENING & SHADOWING STUDIO                                -->
+        <!-- ===================================================================== -->
+        <section id="section_listening" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Smart Dictation Challenge -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">🎧 Word-by-Word Diff</span>
+                            <h2 class="text-xl font-bold font-serif mt-1">Smart Dictation Challenge</h2>
+                        </div>
+                        <button type="button" onclick="nextDictation()" class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold">Next Phrase →</button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex gap-2">
+                            <button type="button" onclick="speakDictation(1.0)" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">▶ Natural (1.0x)</button>
+                            <button type="button" onclick="speakDictation(0.75)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-bold">🐢 Slow (0.75x)</button>
+                        </div>
+                        <span id="dictationTopicBadge" class="text-xs font-bold text-indigo-800 dark:text-indigo-300">Category</span>
+                    </div>
+
+                    <textarea id="dictationInput" rows="3" placeholder="Listen first, then type every word you hear..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm outline-none"></textarea>
+
+                    <div class="flex gap-2">
+                        <button type="button" onclick="gradeDictation()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Check Accuracy</button>
+                        <button type="button" onclick="revealDictation()" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold">Reveal Text</button>
+                    </div>
+
+                    <div id="dictationResult" class="hidden p-4 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-sm space-y-1.5"></div>
+                </div>
+
+                <!-- 3-Step Fluency Ramp-Up & Mic Record + Compare -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">🌊 Shadowing &amp; Prosody</span>
+                            <h2 class="text-xl font-bold font-serif mt-1">3-Step Fluency Ramp-Up &amp; Mic Compare</h2>
+                        </div>
+                        <button type="button" onclick="nextShadowingItem()" class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold">Shuffle</button>
+                    </div>
+
+                    <div id="shadowingPromptBox" class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-2"></div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="speakShadowing(0.72)" class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 hover:border-teal-600 text-xs font-bold">1️⃣ Slow (0.72x)</button>
+                        <button type="button" onclick="speakShadowing(0.88)" class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 hover:border-teal-600 text-xs font-bold">2️⃣ Medium (0.88x)</button>
+                        <button type="button" onclick="speakShadowing(1.0)" class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 hover:border-teal-600 text-xs font-bold">3️⃣ Natural (1.0x)</button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-rose-900 dark:text-rose-200">🎙️ Microphone Record &amp; Compare</span>
+                            <span id="micStatusLabel" class="text-slate-500">Ready</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="micToggleBtn" onclick="toggleMicRecording()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">● Start Recording</button>
+                            <audio id="micPlaybackAudio" controls class="hidden h-9 max-w-full"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 4: ACTIVE READING & MULTI-CONTEXT ENGINE                       -->
+        <!-- ===================================================================== -->
+        <section id="section_reading" class="hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">📰 Topic-Linked C1 Passages</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-serif mt-1">Active Reading &amp; Cloze Test Engine</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Highlighted phrases come directly from your 210-entry vault. Toggle Cloze Test Mode to blank target expressions into inputs.</p>
+                </div>
+                <button type="button" id="readingClozeBtn" onclick="toggleReadingCloze()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shrink-0">
+                    🧩 Toggle Cloze Test Mode
+                </button>
+            </div>
+
+            <div id="readingPassagesContainer" class="space-y-6"></div>
+
+            <!-- Multi-Context Matrix -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                <h3 class="text-lg font-bold font-serif">🌐 Multi-Context Matrix (Work • Social • Personal Story)</h3>
+                <div id="multiContextContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 5: ADVANCED C1 GRAMMAR & STYLE VAULT                           -->
+        <!-- ===================================================================== -->
+        <section id="section_grammar" class="hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">🏛️ Band 6 vs. Band 8+ Grammar</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-serif mt-1">Advanced C1 Grammar &amp; Style Vault</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Inversion, Mixed &amp; Inverted Conditionals, Participle Clauses, Cleft Sentences, Subjunctive &amp; Unreal Past, Modals of Past Deduction, and Precision &amp; Uncountable Traps.</p>
+                </div>
+                <button type="button" onclick="openGrammarModal()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shrink-0">+ Add Custom Rule</button>
+            </div>
+
+            <div id="grammarGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 6: SPEAKING & WRITING OUTPUT STUDIO                            -->
+        <!-- ===================================================================== -->
+        <section id="section_studio" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-100 dark:border-slate-800 pb-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300">🎙️ IELTS Part 2 &amp; Part 3 Simulator</span>
+                            <h2 class="text-xl font-bold font-serif mt-1">Timed Cue-Card &amp; Discourse Studio</h2>
+                        </div>
+                        <button type="button" onclick="nextCueCard()" class="px-3.5 py-2 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-200 text-xs font-bold">🔀 Next Card</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2 p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/50 space-y-2">
+                            <span id="cueTag" class="text-[11px] font-extrabold uppercase text-purple-800 dark:text-purple-300">Topic</span>
+                            <h3 id="cueTitle" class="text-base sm:text-lg font-bold"></h3>
+                            <ul id="cueBullets" class="list-disc pl-5 text-xs sm:text-sm space-y-1"></ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex flex-col items-center justify-between text-center">
+                            <div class="flex gap-1.5 w-full">
+                                <button type="button" onclick="setTimerPreset(60, '1-Min Prep')" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-700 text-[11px] font-bold border border-stone-200 dark:border-slate-600">1m Prep</button>
+                                <button type="button" onclick="setTimerPreset(120, '2-Min Speak')" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-700 text-[11px] font-bold border border-stone-200 dark:border-slate-600">2m Speak</button>
+                            </div>
+                            <span id="timerLabel" class="text-[11px] font-bold uppercase text-slate-400 mt-2">2-Min Speak</span>
+                            <div id="timerDisplay" class="text-3xl font-extrabold font-mono my-1">02:00</div>
+                            <div class="flex gap-2 w-full">
+                                <button type="button" id="timerStartBtn" onclick="toggleTimer()" class="flex-1 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold">▶ Start</button>
+                                <button type="button" onclick="setTimerPreset(120, '2-Min Speak')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-700 text-xs font-bold">↺</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PEEL / Story Arc Builder & Clickable Discourse Markers -->
+                    <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-slate-500">🧭 PEEL &amp; Story Arc Builder</span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="renderBuilder('peel')" id="bBtn_peel" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white">PEEL</button>
+                                <button type="button" onclick="renderBuilder('story')" id="bBtn_story" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700">Story Arc</button>
+                            </div>
+                        </div>
+                        <div id="builderStepsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 block mb-1.5">Click any Discourse Marker to copy:</span>
+                            <div class="flex flex-wrap gap-1.5" id="discourseButtonsRow"></div>
+                        </div>
+                    </div>
+
+                    <!-- Part 3 Follow-Up Question Tree -->
+                    <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
+                        <span class="text-xs font-bold uppercase text-indigo-800 dark:text-indigo-300">🌳 Part 3 Follow-Up Question Tree</span>
+                        <div id="part3TreeBox" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Pre-Speaking Error Guard + Tone & Nuance Shifter -->
+                <div class="space-y-6">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                        <h3 class="font-bold text-lg font-serif">🛡️ Pre-Speaking / Writing Error Guard</h3>
+                        <p class="text-xs text-slate-500">Check these accuracy rules before speaking or writing:</p>
+                        <div id="preSpeakingChecklist" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                        <h3 class="font-bold text-lg font-serif">🎚️ Tone &amp; Nuance Shifter</h3>
+                        <select id="toneRootSelect" onchange="renderToneShifter()" aria-label="Select basic word" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-xs font-bold">
+                            <option value="stressed">Basic: stressed / worried</option>
+                            <option value="good">Basic: good / helpful</option>
+                            <option value="bad">Basic: bad / harmful</option>
+                            <option value="happy">Basic: happy / relaxed</option>
+                        </select>
+                        <div id="toneLadderBox" class="space-y-1.5 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Synthesis 4-Phrase Writing Editor & Before/After Portfolio -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">✍️ Active Synthesis Editor</span>
+                            <h3 class="text-lg font-bold font-serif mt-1">4-Phrase Synthesis &amp; Live Lexical Detector</h3>
+                        </div>
+                        <button type="button" onclick="pickSynthesisTargets()" class="px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold">🎲 New 4 Phrases</button>
+                    </div>
+                    <div id="synthesisChips" class="flex flex-wrap gap-1.5"></div>
+                    <textarea id="synthesisTextarea" rows="5" oninput="analyzeSynthesisText()" placeholder="Write a cohesive paragraph incorporating the 4 phrases above..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-sm outline-none"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                        <span>Words: <span id="synWordCount" class="text-teal-700 dark:text-teal-400">0</span></span>
+                        <span>Lexical Variety: <span id="synVarietyScore" class="text-indigo-600">0%</span></span>
+                        <span>Vault Phrases Detected: <span id="synHitCount" class="text-emerald-600">0</span></span>
+                    </div>
+                    <div id="synDetectedList" class="flex flex-wrap gap-1.5 text-xs"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300">✨ Before &amp; After Log</span>
+                            <h3 class="text-lg font-bold font-serif mt-1">Original → Band 8+ Portfolio</h3>
+                        </div>
+                        <button type="button" onclick="openPairModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold">+ Add Transformation</button>
+                    </div>
+                    <div id="portfolioList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 text-xs"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-teal-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold" id="toastMsg">Saved!</div>
+    </div>
+
+    <!-- Modal: Add / Edit Custom Band 8+ Expression -->
+    <div id="addModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-stone-200 dark:border-slate-800 space-y-4">
+            <div class="flex justify-between items-center border-b border-stone-100 dark:border-slate-800 pb-3">
+                <h2 id="addModalTitle" class="text-lg font-bold font-serif">Add Custom Band 8+ Expression</h2>
+                <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+            </div>
+            <form onsubmit="saveSingleEntry(event)" class="space-y-3 text-xs sm:text-sm">
+                <input type="hidden" id="editEntryId">
+                <div>
+                    <label class="block font-bold mb-1">Expression / Idiom *</label>
+                    <textarea id="inPhrase" rows="2" required class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1">Category</label>
+                        <select id="inTopic" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700"></select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">Status</label>
+                        <select id="inStatus" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                            <option value="New">New</option>
+                            <option value="Practicing">Practicing</option>
+                            <option value="Mastered">Mastered</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Meaning *</label>
+                    <input type="text" id="inMeaning" required class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Natural Usage Example *</label>
+                    <input type="text" id="inUsage" required class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 font-bold">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 text-white font-bold">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Bulk Paste & Auto-Sort -->
+    <div id="bulkModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 border border-stone-200 dark:border-slate-800 space-y-4">
+            <div class="flex justify-between items-center border-b border-stone-100 dark:border-slate-800 pb-3">
+                <h2 class="text-lg font-bold font-serif">✨ Bulk Paste &amp; Auto-Sort</h2>
+                <button type="button" onclick="closeBulkModal()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+            </div>
+            <p class="text-xs text-slate-500">Paste one entry per line (either <code>Expression</code> or <code>Expression | Category | Meaning | Usage</code>). Duplicates are automatically skipped.</p>
+            <textarea id="bulkInputArea" rows="6" placeholder="Paste expressions here..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 text-xs font-mono"></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeBulkModal()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+                <button type="button" onclick="runBulkImport()" class="px-5 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold">Import &amp; Auto-Sort</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Grammar Rule -->
+    <div id="grammarModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="flex justify-between items-center border-b border-stone-100 dark:border-slate-800 pb-3">
+                <h2 class="text-lg font-bold font-serif">Add C1 Grammar Rule</h2>
+                <button type="button" onclick="closeGrammarModal()" class="text-slate-400 text-lg">✕</button>
+            </div>
+            <form onsubmit="saveCustomGrammar(event)" class="space-y-3 text-xs sm:text-sm">
+                <input type="text" id="gTitle" required placeholder="Rule Title" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                <input type="text" id="gFormula" required placeholder="Formula / Structure" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700 font-mono">
+                <input type="text" id="gBand6" placeholder="Band 6 Example" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                <input type="text" id="gBand8" required placeholder="Band 8+ Example" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeGrammarModal()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 font-bold">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-700 text-white font-bold">Save Rule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Original -> Band 8+ Transformation Pair -->
+    <div id="pairModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-stone-200 dark:border-slate-800 space-y-3">
+            <div class="flex justify-between items-center border-b border-stone-100 dark:border-slate-800 pb-3">
+                <h2 class="text-lg font-bold font-serif">Add Original → Band 8+ Transformation</h2>
+                <button type="button" onclick="closePairModal()" class="text-slate-400 text-lg">✕</button>
+            </div>
+            <form onsubmit="savePortfolioPair(event)" class="space-y-3 text-xs sm:text-sm">
+                <textarea id="pOrig" rows="2" required placeholder="Original sentence..." class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700"></textarea>
+                <textarea id="pBand8" rows="2" required placeholder="Polished Band 8+ transformation..." class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700"></textarea>
+                <input type="text" id="pNote" placeholder="Upgrade note (optional, e.g. collocation + inversion)" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-700">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closePairModal()" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 font-bold">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 text-white font-bold">Save Transformation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // STORAGE KEYS (lexicon_v11_*)
+        // =====================================================================
+        const STORAGE_KEY    = 'lexicon_v11_entries';
+        const GRAMMAR_KEY    = 'lexicon_v11_grammar';
+        const PORTFOLIO_KEY  = 'lexicon_v11_portfolio';
+        const STREAK_KEY     = 'lexicon_v11_streak';
+        const SKILL_MINS_KEY = 'lexicon_v11_skill_mins';
+        const THEME_KEY      = 'lexicon_v11_theme';
+
+        // =====================================================================
+        // PIPE-DELIMITED RAW_DATA (ALL 210 ENTRIES VERBATIM: num|category|expression|meaning|usage)
+        // Entries 1-195: Transcribed notebook expressions verbatim
+        // Entries 196-210: Read to Speak - Part 2 (Session 1) verbatim
+        // =====================================================================
+        const RAW_DATA = `1|Resilience & Mindset|"A blessing in disguise" / "alternative plan"|Something that seems unlucky at first but brings a hidden benefit, or a backup option when the first fails.|Missing that early bus was a blessing in disguise because we switched to an alternative plan that got us there faster.
+2|Emotions & Mental Health|A head full of racing thoughts|Feeling mentally overwhelmed with fast, anxious, or competing ideas.|After a demanding shift, I sometimes lie down with a head full of racing thoughts.
+3|Shopping & Lifestyle|A wide range of options|Many varied choices or alternatives available.|Online stores offer a wide range of options at different price points.
+4|Shopping & Lifestyle|Advertisements play an influential role in tempting people to shop|Ads strongly sway consumers' desires and urge them to buy things.|Advertisements play an influential role in tempting people to shop even when they do not need anything.
+5|Home & Relaxation|After spending a long day outside, you need a place to relax and unwind|Following hours out of the house, a calm space helps release tension and rest.|After spending a long day outside, you need a place to relax and unwind with your family.
+6|Communication & Relationships|(Agree to disagree) mean can't find common ground / don't want to get into an argument with her|Accept differing views without reaching shared agreement, or avoid escalating a dispute.|We couldn't find common ground on that point, so we agreed to disagree rather than get into an argument.
+7|Discourse & Storytelling|All in all (to introduce final opinion) / obsessed with / in broad daylight / in the middle of the sea|Overall summary phrase; preoccupied with something; in full daytime light; or far out on open water.|All in all, it was a memorable trip, even though the boat stopped in the middle of the sea in broad daylight.
+8|Morning & Productivity|Allah distributes provision early in the morning|Blessings and sustenance are granted early in the day, encouraging early rising and effort.|I try to start my day early because Allah distributes provision early in the morning.
+9|Communication & Relationships|Appreciate my effort and feel grateful for my support|Value the hard work put in and recognize helpful backing from others.|It means a lot when people appreciate my effort and feel grateful for my support.
+10|Technology & Convenience|At the press of a button / at a tap of a button|Immediately and with minimal effort using a switch or touchscreen.|You can order groceries or check the weather forecast at the tap of a button.
+11|Family & Society|Autistic child|A child on the autism spectrum who may communicate, process sensory input, or learn differently.|Supporting an autistic child requires patience, routine, and a calm environment.
+12|Discourse & Storytelling|Back when I used to|Refers to a past habit or period in one's life that is no longer true.|Back when I used to live in the countryside, my mornings started much more slowly.
+13|Technology & Convenience|Battery run out – run out of juice – phone died or my phone is flat|Ways to say a device's battery has completely drained and turned off.|My phone is completely flat, so I need to charge it before heading out.
+14|Resilience & Mindset|Be a burden to others|Cause heavy worry, trouble, or extra work for other people.|I always try to handle my own responsibilities so I never become a burden to others.
+15|Nature & Environment|Being surrounded by greenery gives me a sense of relaxation and peace|Trees, plants, and green spaces foster calmness and inner tranquility.|Being surrounded by greenery gives me a sense of relaxation and peace after a busy day.
+16|Emotions & Mental Health|Boost your mood|Lift your spirits or improve how positive and energized you feel.|Morning sunlight and brisk exercise can quickly boost your mood.
+17|Emotions & Mental Health|Bottle up our emotions|Hold feelings tightly inside without talking about or releasing them.|Bottling up our emotions rarely solves problems; talking things through is healthier.
+18|Family & Society|Bring up / raise your children in the right ideal environment|Care for and guide children to maturity within a healthy, nurturing setting.|Most parents want to bring up their children in a supportive environment with strong values.
+19|Communication & Relationships|Carelessness can absolutely sabotage a relationship by eroding trust, intimacy, and emotional safety / one small mistake triggered a cascade of problems that sabotaged the project|Negligence can ruin closeness and trust, or a minor error can set off a chain of failures.|Ignoring small details can trigger a cascade of problems that sabotages a relationship or project.
+20|Problem Solving|Come up with|Think of, produce, or propose a solution, answer, or plan.|We need to come up with a practical schedule before next week.
+21|Problem Solving|Come up with an idea|Formulate a creative concept or fresh approach.|She came up with an idea to make daily review faster and more engaging.
+22|Shopping & Lifestyle|Compare prices across different retailers|Check what multiple sellers charge for the same item before buying.|I always compare prices across different retailers to get fair value.
+23|Problem Solving|Compensate for – make up for|Offset a shortcoming, delay, or loss with extra effort or another advantage.|Extra preparation on the weekend helped make up for lost time during a busy week.
+24|Health & Fitness|Consume more calories than your body needs|Eat or drink more energy than you burn through daily activity and metabolism.|Consuming more calories than your body needs over time can lead to weight gain.
+25|Emotions & Mental Health|Control your mood, not the other way around|Manage your emotional responses intentionally rather than letting passing feelings dictate your actions.|In high-stakes moments, you have to control your mood, not the other way around.
+26|Communication & Relationships|Count on = trust|Rely on someone or something to be dependable and do what is expected.|You can count on steady daily habits when motivation dips.
+27|Family & Society|Create a supportive and caring environment|Build a home, team, or learning space where people feel encouraged and valued.|A supportive and caring environment helps everyone grow with confidence.
+28|Time & Focus|Crowd out|Push something else out by taking up too much space, time, or attention.|Endless phone scrolling can crowd out deeper reading and rest.
+29|Health & Fitness|Cut down = reduce|Lower the amount, frequency, or level of something.|I decided to cut down on screen time late in the evening.
+30|Resilience & Mindset|Difference reveals essence|Contrast or variation brings out the true nature or core character of something.|Comparing two approaches side by side often shows how difference reveals essence.
+31|Communication & Relationships|Disagreement / have a disagreement / legal odds|A difference of opinion or conflict, sometimes reaching formal or legal dispute.|Even close friends have a disagreement occasionally, so mutual respect matters.
+32|Health & Fitness|Do my activities outdoors|Perform exercise, walks, or recreation outside in the open air.|Whenever the weather is pleasant, I prefer to do my activities outdoors.
+33|Health & Fitness|Do not push yourself beyond your physical limits|Avoid overstraining your body past safe endurance levels.|Listen to your body during workouts and do not push yourself beyond your physical limits.
+34|Discourse & Storytelling|Double-edged weapon / double-edged sword|Something that carries both clear advantages and potential drawbacks at the same time.|Modern technology is a double-edged sword: it saves time yet easily distracts us.
+35|Communication & Relationships|Drive people farther apart|Create emotional distance or weaken closeness between people.|Constant misunderstandings and pride can drive people farther apart.
+36|Nature & Environment|Evokes refreshing feeling|Brings about a crisp, revitalizing sensation in body or mind.|Stepping outside into the cool morning air evokes a refreshing feeling.
+37|Learning & Growth|Explore different perspectives|Examine an issue from multiple viewpoints to deepen understanding.|Reading widely allows you to explore different perspectives on the same topic.
+38|Morning & Productivity|Exposing yourself to morning sunlight helps regulate your circadian rhythm (sleep-wake cycle)|Getting early daylight helps synchronize your body's natural internal clock.|Exposing yourself to morning sunlight helps regulate your circadian rhythm and improves sleep.
+39|Health & Fitness|Experience a pain|Feel physical discomfort or emotional distress.|If you experience a sharp pain during exercise, stop immediately and rest.
+40|Nature & Environment|Experience severe weather|Encounter extreme conditions such as heavy storms, intense heat, or high winds.|Checking the forecast helps you prepare before you experience severe weather.
+41|Family & Society|Families used to gather regularly every week|Extended or immediate family members historically met consistently each week.|Families used to gather regularly every week to share meals and catch up.
+42|Learning & Growth|Fictional books are based on imaginary situations / the same way X -> in the same way|Novels stem from invented events; "in the same way" introduces a parallel comparison.|Fictional books are based on imaginary situations, yet in the same way as history, they teach human truths.
+43|Vocabulary & Precision|Financial firms = paper to sign in to a hospital for a treatment|Distinguishing corporate financial institutions from hospital admission/consent paperwork.|Make sure you review the hospital admission forms carefully before signing for treatment.
+44|Communication & Relationships|Find a common ground with each other|Discover shared interests, values, or points of agreement despite differences.|Productive dialogue begins when both sides try to find common ground with each other.
+45|Nature & Environment|Find a sheltered area|Locate a protected spot away from wind, rain, or harsh sun.|When a sudden storm hits outdoors, your first priority is to find a sheltered area.
+46|Communication & Relationships|Find it difficult to communicate|Struggle to express thoughts clearly or connect effectively with others.|Without patience and active listening, people often find it difficult to communicate.
+47|Health & Fitness|Get a gym membership|Join a fitness club to access exercise equipment and regular workouts.|Getting a gym membership helped me stay consistent with strength training.
+48|Health & Fitness|Get back to exercise routine|Resume regular physical workouts after a break or busy period.|After returning from travel, I quickly got back to my exercise routine.
+49|Morning & Productivity|Get into the habit of develop a habit|Repeatedly practice an action until it becomes an automatic routine.|Try to get into the habit of preparing your tasks the night before.
+50|Shopping & Lifestyle|Get the best value for money|Obtain the highest possible quality and usefulness for the price paid.|Comparing durability and reviews ensures you get the best value for money.
+51|Shopping & Lifestyle|Get the most of the thing I buy|Use purchased items fully and effectively so nothing goes to waste.|I only buy tools I truly need so I can get the most out of the things I buy.
+52|Communication & Relationships|Get your message across|Communicate an idea clearly so others understand your exact point.|Using concrete examples helps you get your message across effortlessly.
+53|Learning & Growth|Gifted at / naturally gifted / unlock potential -> hone a skill or talent / prioritize A over B / prefer A to B / keep each other updated / pass a tradition on to someone|High-value collocations for talent, preference, communication, and heritage.|Even if someone is naturally gifted at languages, they still need daily practice to hone their skill.
+54|Vocabulary & Precision|Give a piece of advice – give some advice|Correct uncountable usage when offering guidance (never "an advice" or "advices").|Let me give you a piece of advice before your interview: stay calm and speak clearly.
+55|Resilience & Mindset|Give me a sense of responsibility and strengthens my commitment|Fosters accountability and deepens dedication to seeing a duty through.|Leading a family or team gives me a sense of responsibility and strengthens my commitment.
+56|Problem Solving|Give myself some time to think|Pause before reacting so you can evaluate options carefully.|Whenever a decision feels rushed, I give myself some time to think objectively.
+57|Resilience & Mindset|Going through – suffer from|Experiencing a difficult period or enduring an illness/hardship.|When someone is going through a tough time, steady encouragement makes a real difference.
+58|Learning & Growth|Grow as a person|Develop greater maturity, wisdom, and emotional strength through life experiences.|Facing unfamiliar challenges pushes you out of your comfort zone and helps you grow as a person.
+59|Discourse & Storytelling|Have a memorable adventure|Experience an exciting, unforgettable journey or outing.|Taking a boat out into the open sea with close friends was a memorable adventure.
+60|Emotions & Mental Health|Have control over / keep control over|Maintain authority or regulation over your reactions, schedule, or environment.|You cannot control every event, but you can keep control over how you respond.
+61|Vocabulary & Precision|Have difficulty doing something|Experience trouble performing an action (always followed by verb + -ing).|Many learners have difficulty speaking fluently under strict time pressure.
+62|Vocabulary & Precision|Help + obj + inf (help me relax – help me calm) throughout the day / not along the day|Grammar pattern using base verb after help, paired with natural time phrase "throughout the day".|A cup of tea and quiet reading help me relax and stay focused throughout the day.
+63|Family & Society|Help my spouse with the household chores|Share domestic cleaning, cooking, and home upkeep tasks with one's partner.|I make a point to help my spouse with the household chores after work.
+64|Home & Relaxation|Help me unwind and escape the sense of hustle and bustle of city life -> unwind -> unwound -> wound -> wow-nd -> wewnd -> injury -> wound|Decompress from noisy urban rush, plus pronunciation note on unwind/unwound vs. wound (injury).|Quiet evenings at home help me unwind and escape the hustle and bustle of city life.
+65|Family & Society|His happiness brings me happiness / prepare him for school|Joy felt from a child's delight, and getting him ready for classes in the morning.|Seeing my son smile makes my day—his happiness brings me happiness as I prepare him for school.
+66|Shopping & Lifestyle|I am not a kind of person who have an alternative approach / why make the purchase|Describing one's personal decision style and questioning whether buying something is necessary.|Before buying anything expensive, I always pause and ask myself why I should make the purchase.
+67|Discourse & Storytelling|I cannot overstate the importance of play a vital role|Emphasizing that something is extraordinarily crucial and essential.|I cannot overstate the importance of consistency; daily habits play a vital role in mastery.
+68|Nature & Environment|I do not like the hustle and bustle of overcrowded city / the feeling of being in is the main reason why I want to stay in my neighbourhood / inside out (completely known) / know sth|Disliking noisy, crowded urban areas and knowing one's own neighborhood thoroughly.|I prefer peaceful green spaces over the hustle and bustle of an overcrowded city, and I know my neighborhood inside out.
+69|Resilience & Mindset|I don't like things to go my way (always) / تقش على مزاجي|Accepting that life will not always unfold strictly according to one's personal wishes.|Life teaches you flexibility because things cannot always go your way.
+70|Home & Relaxation|I feel a genuine sense of warmth, comfort, and relaxation / when I enter my home and find my family waiting for me / when they are around me, I am on top of the world and have everything I want|Deep affection, security, and peak joy felt when coming home to loved ones.|When I enter my home and find my family waiting for me, I feel a genuine sense of warmth and I am on top of the world.
+71|Nature & Environment|I grew up in the countryside, I love being surrounded by green spaces, the sound of bird, the rustling of leaves, tututing of birds – the chipping of birds – the chirping of birds with you, and thinking back on it makes you happy|Fond rural memories of trees, birdsong, and leaves rustling in the breeze.|Growing up in the countryside made me love green spaces, the chirping of birds, and the rustling of leaves.
+72|Communication & Relationships|I have lost my train of thoughts|Temporarily forgetting what you were saying or planning to say next.|Sorry, give me a second—I momentarily lost my train of thought.
+73|Time & Focus|I have to make up for lost time|Work efficiently or focus harder to recover hours or opportunities missed earlier.|After a busy afternoon, I set aside an hour in the evening to make up for lost time.
+74|Time & Focus|I need your help to cut down my screen time|Asking for accountability or support to reduce hours spent on phones or screens.|Putting the phone in another room helps me cut down my screen time before sleep.
+75|Communication & Relationships|I understand how you feel, and once again, I'm sorry for keeping you waiting|Empathetic, polite apology acknowledging someone's frustration over a delay.|I understand how you feel, and once again, I'm sorry for keeping you waiting.
+76|Morning & Productivity|I woke up early and went out for a walks brisk|Rising early for a fast, energetic morning walk (corrected form: "a brisk walk").|I woke up early at six and went out for a brisk walk while listening to an English podcast.
+77|Communication & Relationships|I would be grateful if we could revive this tradition / world can not fully express how much loss means to me / he means the world to me / thank you for going above and beyond|Expressing deep appreciation, emotional value, and desire to restore meaningful customs.|He means the world to me, and I am deeply grateful to everyone who went above and beyond to support us.
+78|Problem Solving|If something worse happen / sth to go wrong / broaden my perspective|Preparing for potential complications while expanding one's outlook on life.|Even when things go wrong, stepping back helps broaden my perspective.
+79|Discourse & Storytelling|If we look back to years ago|Reflecting on how life, habits, or circumstances looked in the past.|If we look back to years ago, people spent far more evenings talking face to face.
+80|Shopping & Lifestyle|If you are not sticking to a tight budget|Failing to follow strict spending limits when managing money.|If you are not sticking to a tight budget, impulse buys can quickly drain your savings.
+81|Resilience & Mindset|If you go through a tough situation|Facing and enduring a difficult, stressful, or testing experience.|If you go through a tough situation calmly, you learn what you are truly capable of.
+82|Resilience & Mindset|If you go through a tough situation, you will handle or tackle it|Confronting hardship directly and managing it effectively.|Once you have faced real pressure, you know how to tackle a tough situation head-on.
+83|Health & Fitness|Improve your mental well-being and cognitive health|Strengthen emotional balance, memory, focus, and overall brain sharpness.|Regular exercise, good sleep, and reading improve your mental well-being and cognitive health.
+84|Health & Fitness|Increase serotonin levels in your brain|Boost natural mood-stabilizing brain chemicals through sunlight, movement, and rest.|Morning walks in natural sunlight help increase serotonin levels in your brain.
+85|Discourse & Storytelling|In the blink of an eye|Extremely fast; happening in an instant without warning.|On the road during an emergency, conditions can change in the blink of an eye.
+86|Discourse & Storytelling|In turn|As a direct result or reciprocal consequence of the previous action.|Good sleep boosts focus, which in turn improves your daily productivity.
+87|Resilience & Mindset|Instill a sense of commitment|Gradually build strong dedication and loyalty in oneself or others.|Consistent routines instill a sense of commitment that carries you through tough days.
+88|Technology & Convenience|Invaded every aspect of daily lives|Become deeply woven into nearly every routine of modern living.|Smartphones have invaded every aspect of our daily lives, from navigation to shopping.
+89|Discourse & Storytelling|Is key when it comes to|Is the most crucial factor regarding a particular subject or skill.|Daily consistency is key when it comes to reaching Band 8+ fluency.
+90|Learning & Growth|It helps me to focus on my mistakes / improve my skills|Enables targeted attention on weak spots so you can refine your ability.|Recording my speaking practice helps me focus on my mistakes and improve my skills.
+91|Home & Relaxation|It is evident its construction and design from A to Z / I financed its construction and design / my bedroom is my private sanctuary / what makes it special home is that I designed many things in it to make it feeling and comfortable|Personal pride in building, financing, and designing a peaceful, comfortable home sanctuary.|I financed its construction and design from A to Z, turning my bedroom into a private sanctuary.
+92|Communication & Relationships|It is not worth arguing (not worth) and doesn't worth / when we settle down at home / peace bus|Grammar reminder ("it is not worth + -ing", never "doesn't worth") and choosing peace at home.|When we settle down at home after work, it is simply not worth arguing over minor issues.
+93|Time & Focus|Kill two birds with one stone|Accomplish two separate goals through a single action.|Listening to English podcasts during my morning brisk walk lets me kill two birds with one stone.
+94|Learning & Growth|Learn from my mistakes|Analyze past errors so you avoid repeating them and grow wiser.|Reviewing every speaking session helps me learn from my mistakes quickly.
+95|Resilience & Mindset|Learn the hard way (تعلمت من المواقف الصعبة)|Gain wisdom through painful experience or failure rather than easy advice.|Sometimes you have to learn the hard way before a lesson truly sticks.
+96|Vocabulary & Precision|Look out the window / not from the window|Preposition accuracy: gaze outside through a window using "look out the window".|Every morning I look out the window to check the weather before heading outside.
+97|Family & Society|Loved ones|Close family members and cherished people in your life.|Spending uninterrupted time with loved ones is the best way to recharge.
+98|Health & Fitness|Maintain a balanced diet|Eat the right proportions of nutritious foods consistently for health.|Alongside regular gym workouts, I try to maintain a balanced diet.
+99|Resilience & Mindset|Make the most of our day / situation|Use available time or circumstances to their fullest positive potential.|Waking up early allows us to organize our priorities and make the most of our day.
+100|Communication & Relationships|Make up with someone = become friendly again|Reconcile and restore warmth after an argument or falling-out.|True maturity means apologizing sincerely and making up with someone after a disagreement.
+101|Vocabulary & Precision|Matter to me / not for|Preposition rule: something is important to someone ("matter to me", not "matter for me").|Genuine respect and loyalty matter to me far more than superficial praise.
+102|Shopping & Lifestyle|Meet the expectations and satisfy your needs|Deliver the quality promised and fulfill practical requirements.|A reliable product should meet your expectations and satisfy your needs without overspending.
+103|Shopping & Lifestyle|Money is no object|Cost is not a limitation when choosing or buying something.|Some people shop as if money is no object, whereas I prefer smart budgeting.
+104|Communication & Relationships|Next time, I'll make sure to keep you updated. My day went smoothly, and everything went according to plan|Reassuring update confirming a trouble-free day and promising timely communication next time.|Next time, I'll make sure to keep you updated; today went smoothly and everything went according to plan.
+105|Discourse & Storytelling|Not the other way around|Emphasizing the true order or priority rather than its reverse.|Technology should serve our goals, not the other way around.
+106|Home & Relaxation|On the seventh floor / it is spacious with a large reception area|Describing a high-floor apartment with generous living space and an open entrance area.|Our apartment is on the seventh floor, and it is spacious with a large reception area.
+107|Discourse & Storytelling|On top of that / to add more information|Transitional phrase used to add another strong supporting point.|Morning walks boost energy; on top of that, they clear your mind for the rest of the day.
+108|Emotions & Mental Health|Out of control|No longer manageable or regulated.|Panic starts when emotions spiral out of control during a sudden crisis.
+109|Shopping & Lifestyle|Out of money / no money|Having spent all available funds and having none left.|Without tracking expenses, you can easily run out of money before the end of the month.
+110|Problem Solving|Out of options / love, fear|Having exhausted all choices, or acting from love versus fear.|Even when you feel out of options, taking a deep breath helps you spot a new path.
+111|Learning & Growth|Physical books are convenient and easy to use / carry something around (to be with you everywhere) / cause less eye strain, especially during prolonged use|Advantages of printed books: portability, simplicity, and reduced eye fatigue during long study sessions.|Physical books are easy to carry around and cause far less eye strain during prolonged reading.
+112|Discourse & Storytelling|Place much importance on / Place much weight on|Consider something highly significant and give it serious priority.|I place much importance on keeping promises and showing up on time.
+113|Vocabulary & Precision|Preparing meals – not preparing the meals|General plural nouns take no "the" when speaking in general ("preparing meals").|Preparing meals the night before saves valuable time on busy workdays.
+114|Family & Society|Promote a sense of harmony|Encourage peace, cooperation, and mutual understanding among people.|Open communication and patience promote a sense of harmony at home.
+115|Family & Society|Promote kindness and cooperation|Foster helpfulness, empathy, and teamwork in a family or community.|Good leaders and parents promote kindness and cooperation by example.
+116|Nature & Environment|Put my house in the countryside|Locate or build one's home in a quiet rural setting surrounded by nature.|If I could choose anywhere to live, I would put my house in the countryside away from traffic.
+117|Time & Focus|Put off – postpone mean delay until later|Defer an action or event to a later time.|Never put off important preparation until the last minute.
+118|Family & Society|Quality time / sleep quality|Focused, distraction-free time spent with loved ones, or deep restorative rest.|Turning off phones during family evenings protects our quality time together.
+119|Learning & Growth|Reading as a hobby can expose you to a wide range of information / vocabulary – information – luggage – advice (uncountable) / expand you vocabulary|Reading builds broad knowledge and word power, plus reminder that vocabulary/information/luggage/advice are uncountable.|Reading as a hobby exposes you to a wide range of information and steadily expands your vocabulary.
+120|Learning & Growth|Reading broaden our knowledge and shapes our personality|Consistent reading deepens understanding of the world and refines character (note: "broadens").|Reading broadens our knowledge and shapes our personality over time.
+121|Home & Relaxation|Recharge your batteries|Rest and recover physical and mental energy after exertion.|Quiet weekends with family help me recharge my batteries for the week ahead.
+122|Family & Society|Reduce the burden / reduce the workload|Lighten someone's responsibilities, stress, or heavy schedule.|Helping out at home reduces the burden on everyone after a long day.
+123|Discourse & Storytelling|Regarding the question you raised|Formal, articulate transition to address a specific point someone asked about.|Regarding the question you raised earlier, preparation is the single best antidote to panic.
+124|Resilience & Mindset|Rely on your self|Depend on your own judgment, skills, and resourcefulness.|Tough situations teach you to stay calm and rely on yourself.
+125|Time & Focus|Reschedule to arrange a new date or time|Move a planned meeting, task, or appointment to a different time.|When unexpected duties arise, we can easily reschedule the session for tomorrow morning.
+126|Time & Focus|Run errands|Go out to complete routine everyday tasks like shopping, banking, or pickups.|I prefer to run errands early in the morning before the streets get crowded.
+127|Shopping & Lifestyle|Satisfy their needs / ridicule = examine or inspect very closely|Meet customer requirements; note distinction between "scrutinize" (inspect closely) and "ridicule" (mock).|Smart shoppers scrutinize product details carefully to ensure an item will satisfy their needs.
+128|Nature & Environment|Scorching heat / scorcher one (scorcher day)|Extremely intense, blazing summer temperatures.|Checking the forecast is essential before walking outdoors in scorching heat.
+129|Shopping & Lifestyle|Scrutinize the quality = see and fee the quality without leaving your home = without stepping out / many items are available on sale exclusively online / what I'm in the mood for|Inspecting quality in store vs. shopping from home for online-exclusive deals depending on one's mood.|In physical stores you can scrutinize the quality firsthand, though many deals are available exclusively online.
+130|Health & Fitness|Sedentary lifestyle ≠|An inactive way of living with excessive sitting, contrasted with an active, healthy routine.|Daily morning walks and gym sessions are the best antidote to a sedentary lifestyle.
+131|Learning & Growth|See mistakes as an opportunity to learn and grow|View errors constructively as stepping stones to mastery rather than failure.|Confident learners see mistakes as an opportunity to learn and grow.
+132|Health & Fitness|Seek treatment from another doctor|Consult a different physician for a second opinion or better care.|If symptoms persist without improvement, it is wise to seek treatment from another doctor.
+133|Shopping & Lifestyle|Serve a practical purpose|Fulfill a real, useful function rather than being merely decorative.|Every item I keep in my workspace has to serve a practical purpose.
+134|Problem Solving|Serve the purpose / function a purpose|Achieve the intended goal or perform the required role effectively.|A simple, well-structured study plan serves the purpose far better than an overly complex one.
+135|Time & Focus|Set aside = designate|Reserve specific time, money, or space for a dedicated goal.|I set aside one hour every morning for brisk walking and listening practice.
+136|Family & Society|Share the burden – bear many burdens|Divide heavy responsibilities so no single person carries all the strain alone.|Strong families share the burden so nobody has to bear heavy pressures alone.
+137|Communication & Relationships|Show gratitude for their support over the years / support during a tough moment / trustworthy|Express heartfelt thankfulness for long-term loyalty and dependability during crises.|True friends are trustworthy, and we should always show gratitude for their support over the years.
+138|Shopping & Lifestyle|Sit there collecting dust|Remain unused and forgotten for a long period.|Buying gadgets you never use means they just sit there collecting dust.
+139|Emotions & Mental Health|Situation that triggers my emotion|An event or circumstance that provokes a strong immediate emotional reaction.|Recognizing any situation that triggers my emotion helps me pause before reacting.
+140|Communication & Relationships|Small issues can pile up over time / agree to disagree|Minor unresolved problems accumulate into major conflict if ignored.|Small issues can pile up over time unless you address them calmly early on.
+141|Communication & Relationships|Speak up (say something louder) or let me know|Talk more loudly and clearly, or voice your opinion openly.|Please speak up or let me know right away if anything in the plan is unclear.
+142|Family & Society|Spend time with my family catching up|Enjoy relaxed conversation with family members to share recent news and stories.|After work, I love spending time with my family catching up over a cup of tea.
+143|Family & Society|Spend unforgettable moments = cherished moments|Create deeply treasured memories with the people you care about.|Traveling together allows us to spend cherished moments that stay with us for life.
+144|Vocabulary & Precision|Spending much money or a lot of money|Natural phrasing for large expenditure ("a lot of money" in positive statements; "much money" in negatives/questions).|You do not need to spend a lot of money to enjoy meaningful time with friends.
+145|Nature & Environment|Start raining cats and dogs (pour)|Begin raining very heavily and suddenly.|Just as we reached a sheltered area, it started raining cats and dogs.
+146|Morning & Productivity|Starting early brings clarity of mind, higher energy, and better productivity, so Islam urges us to seek provision|Waking up early sharpens focus, vitality, and output in harmony with seeking early blessings.|Starting early brings clarity of mind, higher energy, and better productivity throughout the day.
+147|Resilience & Mindset|Stay calm under pressure|Remain composed, clear-headed, and steady during high-stress emergencies.|Paramedic training teaches you how to stay calm under pressure when seconds count.
+148|Health & Fitness|Stay consistent and motivated, when you love a good quality of life|Maintain steady discipline and drive by valuing well-being and high life quality.|It is easier to stay consistent and motivated when you genuinely value a good quality of life.
+149|Health & Fitness|Stay hydrated|Drink enough water regularly, especially in warm weather or during exercise.|Before going out for a morning walk in warm weather, always remember to stay hydrated.
+150|Resilience & Mindset|Stay or be alert|Remain watchful, attentive, and ready to respond quickly to changing conditions.|Driving an emergency vehicle in heavy traffic requires you to stay alert at every second.
+151|Time & Focus|Stick in mind / stick to budget or plan|Be remembered easily ("stick in mind") or follow a financial/action plan strictly ("stick to a budget").|Vivid real-life examples stick in mind much better than isolated word lists.
+152|Shopping & Lifestyle|Stick to a budget|Spend only within a planned financial limit.|Learning to stick to a budget gives you peace of mind and financial freedom.
+153|Shopping & Lifestyle|Stick to a tight budget|Manage spending carefully when money is strictly limited.|Even when sticking to a tight budget, you can find solid quality if you compare options.
+154|Resilience & Mindset|Strike a balance between 2 things|Find a healthy, reasonable middle ground between two competing priorities.|Successful people strike a balance between hard work and restorative family time.
+155|Nature & Environment|Surrounded by green spaces / exercise more actively / scenery (uncountable) – quality / highlight the benefits|Vocabulary and collocations for parks, active fitness, uncountable "scenery", and emphasizing advantages.|Being surrounded by green spaces and breathtaking scenery encourages people to exercise more actively.
+156|Technology & Convenience|Synced (sync)|Synchronized so data, schedules, or devices match seamlessly across platforms.|Keeping my study notes synced ensures I can review my expressions anywhere.
+157|Problem Solving|Tackle the problem|Confront and work decisively to solve a difficult issue.|Instead of panicking, step back and tackle the problem step by step.
+158|Time & Focus|Take advantage of|Make good, productive use of an opportunity, resource, or favorable condition.|I take advantage of quiet early mornings to read and review English expressions.
+159|Learning & Growth|Take an advantage of / gain advantage from|Benefit from or leverage a helpful resource or experience (standard form: "take advantage of" / "gain an advantage from").|Learners gain a huge advantage from practicing spoken English out loud every day.
+160|Resilience & Mindset|Take initiatives|Proactively step forward to start useful actions without waiting to be told.|Reliable team members take initiative whenever an unexpected challenge appears.
+161|Problem Solving|Take precautions before something goes wrong|Adopt preventive safety measures in advance to avoid trouble or harm.|Checking the weather and vehicle readiness lets you take precautions before something goes wrong.
+162|Communication & Relationships|Thank him / try not to sabotage the relationship by overthinking every little detail / focus on the foundation of the relationship rather than the problem|Express appreciation, avoid destructive overthinking, and anchor on core trust during disagreements.|Try not to sabotage the relationship by overthinking every little detail; focus on its foundation instead.
+163|Nature & Environment|The chirping of birds, rustling of leaves, and sight of trees|Sensory imagery of peaceful natural sounds and green landscapes.|Nothing beats an early morning walk accompanied by the chirping of birds and the rustling of leaves.
+164|Discourse & Storytelling|The choice lies with you = the choice is yours|Emphasizing that the final decision rests completely in someone's hands.|I have shared the pros and cons, so now the choice lies with you.
+165|Communication & Relationships|The foundation of a relationship / the pillars of a relationship / point out mistakes|Core principles like trust and respect that sustain a bond, and addressing errors constructively.|Mutual trust and honesty form the foundation of a relationship, even when you need to point out mistakes.
+166|Home & Relaxation|The rustling of leaves the sight of plants / decorated in neutral time|Natural outdoor tranquility paired with calm, neutral-toned interior design (neutral tones).|I love the sight of plants outdoors and rooms decorated in calm, neutral tones indoors.
+167|Nature & Environment|The weather became fine / the weather clear up|Stormy or cloudy conditions improved into pleasant, clear skies.|By the time we finished breakfast, the rain had stopped and the weather had cleared up.
+168|Nature & Environment|The weather forecast predicts bad weather|Meteorological reports indicate upcoming storms, rain, or extreme conditions.|Because the weather forecast predicts bad weather, we moved our gathering indoors.
+169|Emotions & Mental Health|Think rationally rather than emotionally|Base decisions on logic and clear facts rather than impulse or anger.|During an emergency, training helps you think rationally rather than emotionally.
+170|Learning & Growth|This approach demands application / involve the team = engage the team|A method that requires active hands-on practice, and bringing everyone into active participation.|Speaking fluency demands daily application rather than passive reading alone.
+171|Time & Focus|This strategy saves us time|This method reduces wasted effort and finishes tasks faster.|Preparing clothes and meals the night before is a simple strategy that saves us time every morning.
+172|Home & Relaxation|To give me the sense of relaxation and calmness|Providing a deep feeling of peace, ease, and mental stillness.|Dim lighting and a quiet room give me a sense of relaxation and calmness at night.
+173|Learning & Growth|To see his mistake as part of language-learning process|Accepting errors as normal, necessary stages on the path to fluency.|Every confident speaker learns to see mistakes as a natural part of the language-learning process.
+174|Discourse & Storytelling|To sum up / all in all / overall / in (end)|Concluding transitions used to wrap up a speech or essay cleanly ("in the end").|To sum up, consistent daily habits matter far more than occasional bursts of effort.
+175|Problem Solving|To think outside the box|Approach a challenge creatively from an unconventional angle.|When traffic blocked the main route, we had to think outside the box to reach the destination on time.
+176|Communication & Relationships|Triggers the cascade to divorce|Sets off a chain reaction of unresolved conflict that leads to marital breakdown.|Constant contempt and refusal to listen can trigger a cascade toward divorce.
+177|Discourse & Storytelling|Turn out to be|Prove to be or end up having a particular unexpected result.|What initially looked like a major setback turned out to be my best learning experience.
+178|Communication & Relationships|Wear me down = to give in and accept someone's opinion to end the dispute peacefully|Gradually exhaust someone's resistance until they yield just to restore peace.|Repeated arguments can wear anyone down, so knowing when to pause is essential.
+179|Nature & Environment|Wearing many layers of clothes, I feel clammy|Feeling uncomfortably damp and overheated from wearing too many heavy garments.|I prefer warm weather because wearing many layers of clothes in winter makes me feel clammy.
+180|Family & Society|We need to keep other people in mind / care about others|Consider how our choices and behavior affect the people around us.|In shared spaces and family life, we always need to keep other people in mind.
+181|Resilience & Mindset|We never know what the future holds|Future events are uncertain, reminding us to stay adaptable and prepared.|Because we never know what the future holds, building resilience is one of the smartest investments.
+182|Shopping & Lifestyle|What I care about is getting the best value for money. In other words, to get decent quality at a lower price. I do not care about brands, because I know that brand names are associated with higher quality and price. While I am sticking to my budget, I search for decent quality at lower price to save money|Complete Band 8+ model response explaining value-driven shopping over expensive brand names.|What I care about most is getting the best value for money—finding solid quality at a fair price while sticking to my budget.
+183|Shopping & Lifestyle|What I care about most at a lower price|Prioritizing practical quality and affordability over luxury labels.|Finding reliable everyday essentials at a lower price is what I care about most.
+184|Discourse & Storytelling|What I care about most is|Cleft-style opener that highlights your top priority clearly and persuasively.|What I care about most is continuous growth and spending meaningful time with my family.
+185|Problem Solving|What real advantage does he gain from|Rhetorical or analytical question examining the true practical benefit of an action.|Before committing time to a habit, ask yourself what real advantage you gain from it.
+186|Discourse & Storytelling|What seems reasonable to me|Polite, measured way to introduce a fair and balanced judgment.|What seems reasonable to me is setting clear boundaries while remaining open to compromise.
+187|Communication & Relationships|When it comes to friendship, flexibility is a must / consistency is key in learning new language / going through a tough situation|High-scoring Band 8+ patterns linking flexibility in friendship and consistency in language mastery.|When it comes to friendship, flexibility is a must, just as consistency is key when learning a new language.
+188|Vocabulary & Precision|When we first mention "someone" in a sentence, we have to replace it by them for the second usage|Grammar rule using singular "they/them" smoothly after indefinite pronouns like "someone".|If someone asks for help during a crisis, listen carefully before offering them advice.
+189|Resilience & Mindset|When things get tough, you hang on every word / cycle of overthinking|Paying intense attention during critical moments and avoiding repetitive anxious rumination.|When things get tough, break the cycle of overthinking and focus on the next actionable step.
+190|Family & Society|Whoever I get free time, I love spending it with my family. Being around them, especially my young son, gives me a sense of warmth and genuine joy. In these moments, I feel like I hold the world in my hands|Model Band 8+ paragraph expressing deep family devotion and joy with one's son (note: "Whenever I get free time").|Whenever I get free time, I love spending it with my family; being around my young son makes me feel like I hold the world in my hands.
+191|Home & Relaxation|Wind down = gradually prepare your mind and body to sleep / if you're aiming for a deep, restful sleep / pick a book / browsing social media / scrolling through social media / put our phone aside, pick up a book, and start reading|Evening routine vocabulary for disconnecting from screens and reading to achieve deep sleep.|If you're aiming for a deep, restful sleep, put your phone aside, pick up a book, and wind down quietly.
+192|Discourse & Storytelling|With(out) addressing both (بدون مناقشة الطرفين)|Analytical phrase noting that an issue cannot be resolved fairly without examining both sides.|You cannot reach a balanced conclusion without addressing both sides of the argument.
+193|Resilience & Mindset|Work in your favour / work for them|Turn circumstances to your advantage so outcomes benefit rather than hinder you.|With the right mindset, even difficult obstacles can eventually work in your favour.
+194|Learning & Growth|You can highlight important information and make notes in the margins|Active reading advantage of printed pages where you annotate key points directly beside the text.|With a physical book, you can highlight important information and make notes in the margins as you study.
+195|Communication & Relationships|You have to avoid escalating emotions and use "I" statement to express your feelings when tackling a disagreement. In addition, you have to pause the conversation and agree on a specific time to return to it before you leave|Complete conflict-resolution framework: de-escalate, use "I" statements, take a cooling-off pause, and set a time to revisit.|When tackling a disagreement, avoid escalating emotions, use "I" statements, and agree on a specific time to resume the conversation.
+196|Resilience & Mindset|Think on your feet — react quickly and make decisions under pressure.|React rapidly and make sound decisions without advance preparation during high-pressure moments.|Emergency responders have to think on their feet when traffic or weather suddenly changes.
+197|Resilience & Mindset|It's beyond their control.|Completely outside someone's power or influence to change or prevent.|Stoic resilience means staying calm about events that are beyond your control.
+198|Resilience & Mindset|Come out stronger on the other side — become stronger after a difficult experience.|Emerge from hardship with greater wisdom, confidence, and emotional strength.|Every crisis tests your patience, yet with the right mindset you come out stronger on the other side.
+199|Resilience & Mindset|Strike a balance — find a reasonable middle ground between two things.|Establish a healthy equilibrium between two important demands or qualities.|Effective leaders strike a balance between decisive action and calm empathy.
+200|Resilience & Mindset|Make the most of something / Turn setbacks into opportunities for growth — use difficulties as a chance to improve.|Extract maximum value or personal development from obstacles instead of giving up.|Rather than complaining about delays, resilient people turn setbacks into opportunities for growth.
+201|Problem Solving|Adjust your approach — change the way you deal with a problem.|Modify your strategy or method when the initial plan is not working.|When an obstacle blocks your path, stay flexible and adjust your approach immediately.
+202|Learning & Growth|A transferable skill — a skill that can be used in different areas of life.|An ability learned in one role—like staying calm under pressure—that applies across many contexts.|Staying composed during emergencies is a transferable skill that helps in family and leadership alike.
+203|Resilience & Mindset|Deal with a problem / Recover from a setback / Adapt to a new situation.|Core action collocations for handling difficulties, bouncing back from failure, and adjusting to change.|Training prepares you to deal with a problem calmly, recover from a setback, and adapt to a new situation.
+204|Emotions & Mental Health|Dwell on the past.|Obsess or ruminate continuously over past mistakes or events you cannot change.|Refusing to dwell on the past frees your energy for today's goals.
+205|Learning & Growth|Benefit from an experience.|Gain useful insight, strength, or advantage from something you lived through.|Even a tough shift teaches valuable lessons if you reflect on how to benefit from the experience.
+206|Discourse & Storytelling|I have ever gone through.|Superlative relative clause emphasizing the most intense experience in one's life.|That gridlocked emergency call was the toughest situation I have ever gone through.
+207|Resilience & Mindset|Trusting your instinct in a tough situation can be helpful.|Relying on trained intuition during high-stakes moments aids rapid, effective action.|When seconds matter, trusting your instinct in a tough situation can be helpful.
+208|Learning & Growth|It can sharpen your ability to deal with future challenges.|Overcoming current difficulties refines your readiness and skill for upcoming obstacles.|Reflecting objectively on every crisis sharpens your ability to deal with future challenges.
+209|Resilience & Mindset|People who are highly resilient.|Individuals with strong psychological toughness and rapid recovery from adversity.|People who are highly resilient view obstacles as temporary puzzles rather than permanent defeats.
+210|Resilience & Mindset|We will be better equipped to deal with crises in every area of our lives.|Gaining stronger mental tools and readiness to handle emergencies across personal and work life.|By practicing composure daily, we become better equipped to deal with crises in every area of our lives.`;
+
+        // =====================================================================
+        // RUNTIME PARSER & FAILSAFE LOADER (Format: num|category|expression|meaning|usage)
+        // =====================================================================
+        function buildProsodyChunks(text) {
+            return String(text || '')
+                .replace(/,\s+/g, ' | ')
+                .replace(/\s+\/\s+/g, ' | ')
+                .replace(/\s+(because|while|when|which|that|so|and|but)\s+/gi, ' | $1 ');
+        }
+
+        function buildInitialEntries() {
+            const now = Date.now();
+            const lines = RAW_DATA.trim().split('\n').filter(line => line.trim().length > 0);
+            return lines.map((line, index) => {
+                const parts = line.split('|').map(p => p.trim());
+                const num = parseInt(parts[0], 10) || (index + 1);
+                const category = parts[1] || 'Discourse & Storytelling';
+                const phrase = parts[2] || '';
+                const meaning = parts[3] || `C1 / Band 8+ expression in ${category}.`;
+                const usage = parts[4] || `I actively practice using "${phrase}" in conversation and writing.`;
+
+                return {
+                    id: 'lex_v11_' + num,
+                    num: num,
+                    phrase: phrase,
+                    topic: category,
+                    meaning: meaning,
+                    usage: usage,
+                    prosody: buildProsodyChunks(phrase),
+                    status: 'New',
+                    nextReview: now,
+                    interval: 1,
+                    reps: 0,
+                    ease: 2.5,
+                    lastReviewed: now - (index * 60000)
+                };
+            });
+        }
+
+        // =====================================================================
+        // ROUTINE COACH, COLLOCATIONS, READING, GRAMMAR & STUDIO DATA
+        // =====================================================================
+        const ROUTINE_SLOTS = {
+            morning: [
+                { time: 'During Brisk Walk (7 Min)', title: 'Listen & Shadow 3 Expressions', desc: 'Play your target expressions at 1.0x and 0.75x while walking briskly and speaking aloud.' },
+                { time: 'Post-Walk / Pre-Shift (5 Min)', title: '5 SRS Flashcards + 1 Cloze', desc: 'Flip 5 cards for Meaning & Usage and complete 1 Active Reading passage.' },
+                { time: 'Before Leaving (3 Min)', title: '4-Phrase Synthesis Sprint', desc: 'Draft a quick paragraph combining 4 phrases so they stay active before your shift.' }
+            ],
+            shift: [
+                { time: '3:00 PM – 5:30 PM Window (5 Min)', title: '5-Sec Retrieval Blitz', desc: 'Run a fast mental recall burst on Resilience & Crisis phrases when you have a brief break.' },
+                { time: '5:30 PM – 7:30 PM Window (5 Min)', title: 'Collocation & Error Guard Check', desc: 'Review 1 grammar rule and 1 Before → Band 8+ transformation pair.' },
+                { time: '7:30 PM – 9:00 PM Window (5 Min)', title: '1 Timed Part 2 / Part 3 Cue', desc: 'Outline a PEEL or Story Arc answer mentally using 2 high-impact discourse markers.' }
+            ],
+            winddown: [
+                { time: 'After 9:00 PM Shift (5 Min)', title: 'Log 1 New Expression or Pair', desc: 'Save any useful expression or Original → Band 8+ sentence you noticed today.' },
+                { time: 'Before Bed (5 Min)', title: '1 Smart Dictation Drill', desc: 'Listen to a Usage example and check word-by-word accuracy without rushing.' },
+                { time: 'Screen-Off Wind-Down (5 Min)', title: 'Mark Workout & Read Physical Book', desc: 'Check off your 4-step daily workout to keep your streak alive and unwind calmly.' }
+            ]
+        };
+
+        const COLLOCATION_MATRIX = [
+            { root: 'Resilient (adj)', family: 'Resilience (n) • Resiliently (adv)', collocations: 'highly resilient • build resilience • foster resilience • remarkably resilient' },
+            { root: 'Habit (n)', family: 'Habitual (adj) • Habitually (adv)', collocations: 'get into the habit of • develop a habit • break a habit • stick to a routine' },
+            { root: 'Budget (n/v)', family: 'Budgetary (adj) • Budgeting (n)', collocations: 'stick to a tight budget • balance a budget • allocate funds • get value for money' },
+            { root: 'Emotion (n)', family: 'Emotional (adj) • Emotionally (adv)', collocations: 'bottle up emotions • escalate emotions • trigger an emotional reaction • stay composed' },
+            { root: 'Perspective (n)', family: 'Perspectival (adj)', collocations: 'broaden your perspective • explore different perspectives • gain fresh insight' },
+            { root: 'Burden (n/v)', family: 'Burdensome (adj)', collocations: 'be a burden to others • share the burden • reduce the burden • bear a heavy burden' }
+        ];
+
+        const COLLOCATION_SNAP_QUIZ = [
+            { q: 'Which verb naturally collocates with "a piece of advice"?', opts: ['give a piece of advice', 'make an advice'], ans: 0 },
+            { q: 'Which preposition completes "prefer physical books ___ e-books"?', opts: ['to', 'than'], ans: 0 },
+            { q: 'Which verb completes "___ precautions before something goes wrong"?', opts: ['take precautions', 'do precautions'], ans: 0 },
+            { q: 'Which phrase means "achieve two goals with one action"?', opts: ['kill two birds with one stone', 'hit two birds with one rock'], ans: 0 }
+        ];
+
+        const TRAP_CLOZE_QUIZ = [
+            { prompt: 'I always ______ the window in the morning to check the weather.', opts: ['look out', 'look from', 'look outside of'], ans: 0 },
+            { prompt: 'Genuine honesty and loyalty ______ to me far more than superficial praise.', opts: ['matter', 'matters for', 'are mattering for'], ans: 0 },
+            { prompt: 'Reading widely exposes you to a wide range of ______.', opts: ['information', 'informations', 'an information'], ans: 0 },
+            { prompt: 'When we settle down at home, it is simply ______ over minor issues.', opts: ['not worth arguing', "doesn't worth arguing", 'not worth to argue'], ans: 0 }
+        ];
+
+        const C1_PASSAGES = [
+            {
+                id: 'p_resilience',
+                topic: 'Resilience & Crisis',
+                title: '1. Staying Composed When Seconds Count',
+                text: 'In high-stakes emergencies, conditions can shift in the blink of an eye, forcing responders to think on their feet and stay calm under pressure. Rather than panicking over factors that are beyond their control, experienced operators rely on their training, adjust their approach when obstacles appear, and turn setbacks into opportunities for growth so they come out stronger on the other side.',
+                targets: ['in the blink of an eye', 'think on their feet', 'stay calm under pressure', 'beyond their control', 'turn setbacks into opportunities for growth', 'come out stronger on the other side'],
+                question: 'How do experienced operators respond to uncontrollable crisis factors?',
+                options: ['They panic and abandon their plan', 'They rely on training, adjust their approach, and stay composed', 'They dwell on past mistakes'],
+                answer: 1
+            },
+            {
+                id: 'p_nature',
+                topic: 'Countryside & Greenery',
+                title: '2. Why Green Spaces Restore Mental Clarity',
+                text: 'Escaping the hustle and bustle of an overcrowded city even briefly can transform your afternoon. Being surrounded by greenery gives me a sense of relaxation and peace, as the chirping of birds and the rustling of leaves evoke a refreshing feeling that helps ease mental strain.',
+                targets: ['hustle and bustle', 'Being surrounded by greenery gives me a sense of relaxation and peace', 'chirping of birds', 'rustling of leaves'],
+                question: 'What sensory elements in nature evoke a refreshing feeling in the text?',
+                options: ['City traffic and neon screens', 'The chirping of birds and the rustling of leaves', 'Staying indoors all day'],
+                answer: 1
+            },
+            {
+                id: 'p_focus',
+                topic: 'Digital Focus & Habits',
+                title: '3. Morning Sunlight & Evening Wind-Downs',
+                text: 'When it comes to cognitive health, consistency is key. Exposing yourself to morning sunlight helps regulate your circadian rhythm and boost your mood, while putting your phone aside to wind down with a physical book calms a head full of racing thoughts so you can recharge your batteries.',
+                targets: ['consistency is key', 'Exposing yourself to morning sunlight helps regulate your circadian rhythm', 'boost your mood', 'wind down', 'a head full of racing thoughts', 'recharge your batteries'],
+                question: 'What helps regulate the circadian rhythm in the morning?',
+                options: ['Exposing yourself to morning sunlight', 'Scrolling on a phone in bed', 'Skipping breakfast'],
+                answer: 0
+            },
+            {
+                id: 'p_shopping',
+                topic: 'Mindful Spending',
+                title: '4. Value Over Labels: Smart Consumer Habits',
+                text: 'Modern advertisements play an influential role in tempting people to shop at the tap of a button, yet impulse items often sit there collecting dust. When sticking to a tight budget, what matters most is getting the best value for money—comparing prices across different retailers so every purchase serves a practical purpose.',
+                targets: ['at the tap of a button', 'sit there collecting dust', 'sticking to a tight budget', 'getting the best value for money', 'Compare prices across different retailers', 'serves a practical purpose'],
+                question: 'What happens to many impulse purchases according to the passage?',
+                options: ['They serve a vital daily purpose', 'They sit there collecting dust', 'They always save money'],
+                answer: 1
+            }
+        ];
+
+        const MULTI_CONTEXT_DATA = [
+            { phrase: 'Double-edged sword', work: 'Remote work is a double-edged sword: flexible yet isolating.', social: 'Group chats are a double-edged sword—fast yet easy to misread.', personal: 'Smartphones are a double-edged sword for daily focus.' },
+            { phrase: 'Kill two birds with one stone', work: 'A walking 1-on-1 meeting kills two birds with one stone.', social: 'Hosting lunch lets us catch up and share a meal—killing two birds with one stone.', personal: 'Listening to English on a brisk walk kills two birds with one stone.' },
+            { phrase: 'Strike a balance', work: 'Leaders strike a balance between speed and accuracy.', social: 'Good friends strike a balance between honesty and tact.', personal: 'I try to strike a balance between hard work and family rest.' },
+            { phrase: 'Think on your feet', work: 'Team leads must think on their feet during unexpected outages.', social: 'Good hosts think on their feet when plans suddenly shift.', personal: 'Navigating gridlocked traffic taught me to think on my feet.' }
+        ];
+
+        const DEFAULT_GRAMMAR_MODULES = [
+            {
+                id: 'gm1',
+                title: '1. Inversion for Emphasis',
+                formula: 'Not only / Rarely / Seldom / Under no circumstances + Auxiliary + Subject + Verb',
+                band6: 'I not only cut down screen time, I also slept better.',
+                band8: 'Not only did I cut down my screen time, but my sleep quality also improved dramatically.',
+                quizQ: 'Select the accurate inversion:',
+                quizOpts: ['Rarely have I seen such steady progress.', 'Rarely I have seen such steady progress.'],
+                quizAns: 0
+            },
+            {
+                id: 'gm2',
+                title: '2. Mixed & Inverted Conditionals',
+                formula: 'Had + Subject + Past Participle, Subject + would (have) + Verb / Were it not for...',
+                band6: 'If I did not get morning sunlight, I would feel tired.',
+                band8: 'Were it not for morning sunlight exposure, my energy levels would dip.',
+                quizQ: 'Complete: "______ I known about the traffic earlier, I would have taken an alternative route."',
+                quizOpts: ['Had', 'Have'],
+                quizAns: 0
+            },
+            {
+                id: 'gm3',
+                title: '3. Participle Clauses',
+                formula: 'Having + Past Participle / Present Participle (-ing) + , + Main Clause',
+                band6: 'After I spent a long day outside, I needed a place to unwind.',
+                band8: 'Having spent a long day outside, I needed a quiet sanctuary to unwind.',
+                quizQ: 'Choose the fluent participle clause:',
+                quizOpts: ['Having bottled up their feelings, they struggled to talk.', 'Bottle up their feelings, they struggled to talk.'],
+                quizAns: 0
+            },
+            {
+                id: 'gm4',
+                title: '4. Cleft Sentences (Spotlight Focus)',
+                formula: 'What + Clause + is/was + Focus • It is/was + Focus + that + Clause',
+                band6: 'I care most about getting the best value for money.',
+                band8: 'What I care about most is getting the best value for money.',
+                quizQ: 'Pick the natural cleft sentence:',
+                quizOpts: ['What strikes me most is how consistency compounds.', 'What strikes me most it is how consistency compounds.'],
+                quizAns: 0
+            },
+            {
+                id: 'gm5',
+                title: '5. Subjunctive & Unreal Past',
+                formula: 'It is essential/vital that + Subject + Base Verb • I’d rather + Subject + Past Simple',
+                band6: 'It is essential that everyone stays calm during a crisis.',
+                band8: 'It is essential that everyone stay calm under pressure.',
+                quizQ: 'Complete: "I would rather we ______ the discussion and revisit it tomorrow."',
+                quizOpts: ['paused', 'will pause'],
+                quizAns: 0
+            },
+            {
+                id: 'gm6',
+                title: '6. Modals of Past Deduction',
+                formula: 'must have / could have / might have / shouldn’t have + Past Participle',
+                band6: 'Maybe that small mistake caused the whole project to fail.',
+                band8: 'That single oversight must have triggered a cascade of problems.',
+                quizQ: 'Choose the correct past deduction:',
+                quizOpts: ['Ignoring those signs must have made the issue worse.', 'Ignoring those signs must has made the issue worse.'],
+                quizAns: 0
+            },
+            {
+                id: 'gm7',
+                title: '7. Precision & Uncountable Traps',
+                formula: 'advice, information, luggage, vocabulary, scenery (always singular — no -s, no "an")',
+                band6: 'Reading gives you many informations and expands your vocabularies.',
+                band8: 'Reading exposes you to a wide range of information and expands your vocabulary.',
+                quizQ: 'Which sentence is grammatically accurate?',
+                quizOpts: ['Let me give you a piece of advice.', 'Let me give you an advice.'],
+                quizAns: 0
+            }
+        ];
+
+        const CUE_CARDS = [
+            {
+                tag: 'Resilience & Crisis',
+                title: 'Describe a tough situation where you had to stay calm under pressure.',
+                bullets: ['What the situation was', 'Why it required quick decisions', 'How you stayed composed', 'What you learned from it'],
+                part3: [
+                    'Why do some people stay calm under pressure while others panic?',
+                    'How can schools or workplaces train people to think on their feet?',
+                    'Do you think modern comfort makes people less resilient than in the past?'
+                ]
+            },
+            {
+                tag: 'Daily Routines & Health',
+                title: 'Describe a daily habit that boosts your mood and productivity.',
+                bullets: ['What the habit is', 'When you started it', 'How it affects your energy and sleep', 'Why you recommend it'],
+                part3: [
+                    'Why do many people struggle to stick to healthy daily routines?',
+                    'How has screen time changed people’s sleep quality in recent years?',
+                    'What role does environment play in shaping positive habits?'
+                ]
+            },
+            {
+                tag: 'Relationships & Family',
+                title: 'Describe a meaningful way you spend quality time with loved ones.',
+                bullets: ['Who you spend time with', 'What you usually do together', 'How it promotes harmony', 'Why those moments are cherished'],
+                part3: [
+                    'How have family gatherings changed compared to decades ago?',
+                    'What is the healthiest way to resolve disagreements within a family?',
+                    'Why is shared quality time harder to protect in modern cities?'
+                ]
+            }
+        ];
+
+        const DISCOURSE_MARKERS = ['When it comes to this,', 'What I care about most is', 'On top of that,', 'On the flip side,', 'That being said,', 'In turn,', 'All in all,'];
+
+        const PRE_SPEAKING_CHECKS = [
+            'Keep uncountable nouns singular: advice, information, luggage, vocabulary, scenery.',
+            'Use "prefer A to B" and "matter to me" (not "than" or "for me").',
+            'Use "help + object + base verb" (e.g., helps me unwind).',
+            'Use singular "they/them" when referring back to "someone".'
+        ];
+
+        const TONE_LADDERS = {
+            stressed: [
+                { level: 'B1 Basic', word: 'stressed / worried', note: 'General everyday discomfort' },
+                { level: 'B2 Upper', word: 'anxious / under pressure', note: 'Clear situational tension' },
+                { level: 'C1 Nuanced', word: 'overwhelmed / plagued by racing thoughts', note: 'High cognitive load' },
+                { level: 'Band 8+ Idiom', word: 'pushed beyond my limits / spiraling out of control', note: 'Vivid expressive precision' }
+            ],
+            good: [
+                { level: 'B1 Basic', word: 'good / helpful', note: 'Neutral positive' },
+                { level: 'B2 Upper', word: 'beneficial / effective', note: 'Clear functional value' },
+                { level: 'C1 Nuanced', word: 'invaluable / instrumental / restorative', note: 'High academic/speaking precision' },
+                { level: 'Band 8+ Idiom', word: 'a blessing in disguise / a real asset', note: 'Natural idiomatic mastery' }
+            ],
+            bad: [
+                { level: 'B1 Basic', word: 'bad / harmful', note: 'General negative' },
+                { level: 'B2 Upper', word: 'damaging / counterproductive', note: 'Analytical negative' },
+                { level: 'C1 Nuanced', word: 'detrimental / corrosive to trust', note: 'Formal C1 precision' },
+                { level: 'Band 8+ Idiom', word: 'triggers a cascade of problems / sabotages progress', note: 'High-impact collocation' }
+            ],
+            happy: [
+                { level: 'B1 Basic', word: 'happy / relaxed', note: 'Simple positive emotion' },
+                { level: 'B2 Upper', word: 'content / at ease', note: 'Calm emotional balance' },
+                { level: 'C1 Nuanced', word: 'rejuvenated / deeply fulfilled', note: 'Rich emotional nuance' },
+                { level: 'Band 8+ Idiom', word: 'on top of the world / hold the world in my hands', note: 'Peak idiomatic warmth' }
+            ]
+        };
+
+        // =====================================================================
+        // STATE VARIABLES
+        // =====================================================================
+        let entries = [];
+        let grammarRules = [];
+        let portfolioPairs = [
+            { orig: 'Back five years ago, when I was working as an emergency vehicle operator, I went through the toughest situation in my life.', band8: 'Five years ago, while working as an emergency vehicle operator, I faced the most critical challenge of my career.', note: 'Concise C1 framing + precise collocation' },
+            { orig: 'Acting on instinct while in crisis can be helpful as you can draw on you past experience.', band8: 'Relying on your instincts in a crisis can be a real asset, as it lets you draw on hard-earned past experience.', note: 'Fixed "your" + upgraded to "a real asset" & "draw on past experience"' }
+        ];
+        let streakData = {
+            streak: 1,
+            workoutSteps: [false, false, false, false]
+        };
+        let skillMins = { Listening: 15, Speaking: 15, Reading: 15, Writing: 15 };
+
+        let activeTab = 'expressions';
+        let routineSlot = 'morning';
+        let labMode = 'grid';
+        let srsIndex = 0;
+        let srsFlipped = false;
+
+        let blitzDeck = [];
+        let blitzIdx = 0;
+        let blitzTimer = null;
+        let blitzSec = 5;
+        let blitzShown = false;
+
+        let dictationIdx = 0;
+        let shadowingIdx = 0;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let cardRecId = null;
+        let cardRecBlobs = {};
+
+        let readingClozeOn = false;
+        let cueIdx = 0;
+        let timerSec = 120;
+        let timerInt = null;
+        let synthesisTargets = [];
+
+        // =====================================================================
+        // INITIALIZATION WITH FAILSAFE
+        // =====================================================================
+        function init() {
+            const theme = localStorage.getItem(THEME_KEY) || 'light';
+            applyTheme(theme);
+
+            try {
+                const rawStreak = JSON.parse(localStorage.getItem(STREAK_KEY));
+                if (rawStreak) streakData = { ...streakData, ...rawStreak };
+            } catch (e) {}
+
+            try {
+                const rawSkills = JSON.parse(localStorage.getItem(SKILL_MINS_KEY));
+                if (rawSkills) skillMins = { ...skillMins, ...rawSkills };
+            } catch (e) {}
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (Array.isArray(saved) && saved.length > 0) {
+                    entries = saved;
+                } else {
+                    entries = buildInitialEntries();
+                }
+            } catch (e) {
+                entries = buildInitialEntries();
+            }
+
+            // Mandatory failsafe: guarantee list is NEVER empty
+            if (!entries || entries.length === 0) {
+                entries = buildInitialEntries();
+            }
+            saveEntries();
+
+            try {
+                const savedG = JSON.parse(localStorage.getItem(GRAMMAR_KEY));
+                grammarRules = Array.isArray(savedG) && savedG.length > 0 ? savedG : [...DEFAULT_GRAMMAR_MODULES];
+            } catch (e) {
+                grammarRules = [...DEFAULT_GRAMMAR_MODULES];
+            }
+
+            try {
+                const savedP = JSON.parse(localStorage.getItem(PORTFOLIO_KEY));
+                if (Array.isArray(savedP) && savedP.length > 0) portfolioPairs = savedP;
+            } catch (e) {}
+
+            populateTopicDropdowns();
+            updateCounters();
+            setRoutineSlot('morning');
+            renderDashboard();
+            renderExpressionsModule();
+            renderDictation();
+            renderShadowing();
+            renderReading();
+            renderMultiContext();
+            renderGrammar();
+            renderCueCard();
+            renderBuilder('peel');
+            renderDiscourseMarkers();
+            renderPreSpeakingChecklist();
+            renderToneShifter();
+            pickSynthesisTargets();
+            renderPortfolio();
+
+            switchTab('expressions');
+        }
+
+        function saveEntries() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (e) {}
+            updateCounters();
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+                localStorage.setItem(SKILL_MINS_KEY, JSON.stringify(skillMins));
+            } catch (e) {}
+            updateCounters();
+        }
+
+        function restoreAll210Defaults() {
+            entries = buildInitialEntries();
+            saveEntries();
+            srsIndex = 0;
+            srsFlipped = false;
+            populateTopicDropdowns();
+            renderDashboard();
+            renderExpressionsModule();
+            showToast(`Restored all ${entries.length} default entries!`);
+        }
+
+        function updateCounters() {
+            const total = entries.length;
+            const now = Date.now();
+            const due = entries.filter(e => (e.nextReview || 0) <= now && e.status !== 'Mastered').length;
+            const mastered = entries.filter(e => e.status === 'Mastered').length;
+
+            document.getElementById('loadedBadge').textContent = `${total} Expressions Loaded`;
+            document.getElementById('headerStatsSummary').textContent = `${total} Entries • ${mastered} Mastered`;
+            document.getElementById('headerStreakText').textContent = `${streakData.streak}d Streak`;
+            document.getElementById('gridBtnCount').textContent = total;
+
+            document.getElementById('kpiStreak').textContent = `${streakData.streak} Day${streakData.streak > 1 ? 's' : ''} 🔥`;
+            document.getElementById('kpiTotal').textContent = total;
+            document.getElementById('kpiDue').textContent = due;
+            document.getElementById('kpiMastered').textContent = mastered;
+        }
+
+        function populateTopicDropdowns() {
+            const topics = [...new Set(entries.map(e => e.topic))].sort();
+            const filterSel = document.getElementById('exprTopicSelect');
+            const modalSel = document.getElementById('inTopic');
+            filterSel.innerHTML = `<option value="All">All Categories (${entries.length})</option>` +
+                topics.map(t => `<option value="${esc(t)}">${esc(t)} (${entries.filter(e => e.topic === t).length})</option>`).join('');
+            modalSel.innerHTML = topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        }
+
+        // =====================================================================
+        // THEME & TAB SWITCHING
+        // =====================================================================
+        function toggleDarkMode() {
+            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem(THEME_KEY, next);
+        }
+
+        function applyTheme(theme) {
+            const dark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('mobileThemeIcon').textContent = dark ? '☀️' : '🌙';
+            document.getElementById('desktopThemeIcon').textContent = dark ? '☀️' : '🌙';
+            document.getElementById('desktopThemeLabel').textContent = dark ? 'Light' : 'Dark';
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            ['dashboard', 'expressions', 'listening', 'reading', 'grammar', 'studio'].forEach(t => {
+                document.getElementById(`section_${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tabBtn_${t}`);
+                btn.className = t === tab
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-teal-700 text-white shadow-xs'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700';
+            });
+            if (tab === 'dashboard') renderDashboard();
+        }
+
+        function openLabView(mode) {
+            switchTab('expressions');
+            setLabMode(mode);
+        }
+
+        // =====================================================================
+        // MODULE 1: DASHBOARD & DAILY ROUTINE COACH
+        // =====================================================================
+        function setRoutineSlot(slot) {
+            routineSlot = slot;
+            ['morning', 'shift', 'winddown'].forEach(s => {
+                const btn = document.getElementById(`rSlot_${s}`);
+                if (!btn) return;
+                btn.className = s === slot
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-teal-700 text-white'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            });
+            const cards = ROUTINE_SLOTS[slot] || ROUTINE_SLOTS.morning;
+            document.getElementById('routineCoachBody').innerHTML = cards.map(c => `
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-1.5">
+                    <span class="text-[11px] font-extrabold uppercase text-teal-700 dark:text-teal-400">${esc(c.time)}</span>
+                    <h4 class="font-bold text-slate-900 dark:text-white">${esc(c.title)}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${esc(c.desc)}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            const done = streakData.workoutSteps.filter(Boolean).length;
+            document.getElementById('workoutProgressBadge').textContent = `⚡ ${done} / 4 Steps Done Today`;
+            streakData.workoutSteps.forEach((v, i) => {
+                const cb = document.getElementById(`wStep_${i}`);
+                if (cb) cb.checked = v;
+            });
+
+            const maxS = Math.max(30, ...Object.values(skillMins));
+            document.getElementById('fourSkillsHeatmap').innerHTML = Object.entries(skillMins).map(([k, v]) => `
+                <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>${k}</span><span>${v} mins</span></div>
+                    <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-slate-800 overflow-hidden">
+                        <div class="h-full bg-teal-600 rounded-full" style="width:${Math.min(100, Math.round((v / maxS) * 100))}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            const topicCounts = {};
+            entries.forEach(e => { topicCounts[e.topic] = (topicCounts[e.topic] || 0) + 1; });
+            const total = Math.max(1, entries.length);
+            document.getElementById('topicBalanceHeatmap').innerHTML = Object.entries(topicCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([t, c]) => `
+                    <button type="button" onclick="filterTopicFromDash('${escAttr(t)}')" class="w-full text-left">
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>${esc(t)}</span><span>${c}</span></div>
+                        <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width:${Math.max(5, Math.round((c / total) * 100))}%"></div>
+                        </div>
+                    </button>
+                `).join('');
+
+            const dormant = [...entries].sort((a, b) => (a.lastReviewed || 0) - (b.lastReviewed || 0)).slice(0, 4);
+            document.getElementById('dormantRadarContainer').innerHTML = dormant.map(item => `
+                <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold truncate">#${item.num} ${esc(item.phrase)}</span>
+                    <button type="button" onclick="reviewSingleNow('${escAttr(item.id)}')" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold shrink-0">Review</button>
+                </div>
+            `).join('');
+        }
+
+        function filterTopicFromDash(topic) {
+            switchTab('expressions');
+            setLabMode('grid');
+            document.getElementById('exprTopicSelect').value = topic;
+            renderExpressionsModule();
+        }
+
+        function reviewSingleNow(id) {
+            const idx = entries.findIndex(e => e.id === id);
+            if (idx === -1) return;
+            entries[idx].lastReviewed = Date.now();
+            saveEntries();
+            srsIndex = idx;
+            srsFlipped = false;
+            openLabView('flashcards');
+        }
+
+        function toggleWorkoutStep(i) {
+            streakData.workoutSteps[i] = !streakData.workoutSteps[i];
+            const map = ['Reading', 'Listening', 'Reading', 'Speaking'];
+            if (streakData.workoutSteps[i]) skillMins[map[i]] = (skillMins[map[i]] || 0) + 4;
+            saveProgress();
+            renderDashboard();
+        }
+
+        function resetWorkoutToday() {
+            streakData.workoutSteps = [false, false, false, false];
+            saveProgress();
+            renderDashboard();
+        }
+
+        function launchWorkoutStep() {
+            const idx = streakData.workoutSteps.findIndex(v => !v);
+            if (idx <= 0) openLabView('flashcards');
+            else if (idx === 1) switchTab('listening');
+            else if (idx === 2) switchTab('reading');
+            else switchTab('studio');
+        }
+
+        // =====================================================================
+        // MODULE 2: EXPRESSIONS, COLLOCATIONS & ACTIVE RECALL LAB
+        // =====================================================================
+        function getFilteredEntries() {
+            const q = (document.getElementById('exprSearchInput').value || '').toLowerCase().trim();
+            const topic = document.getElementById('exprTopicSelect').value;
+            const status = document.getElementById('exprStatusSelect').value;
+            const now = Date.now();
+
+            return entries.filter(e => {
+                if (topic !== 'All' && e.topic !== topic) return false;
+                if (status === 'Due' && !((e.nextReview || 0) <= now && e.status !== 'Mastered')) return false;
+                if (['New', 'Practicing', 'Mastered'].includes(status) && e.status !== status) return false;
+                if (q) {
+                    const hay = `${e.num} ${e.phrase} ${e.topic} ${e.meaning} ${e.usage}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function setLabMode(mode) {
+            labMode = mode;
+            clearInterval(blitzTimer);
+            ['grid', 'flashcards', 'blitz', 'collocations', 'cloze'].forEach(m => {
+                const btn = document.getElementById(`labBtn_${m}`);
+                btn.className = m === mode
+                    ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-teal-700 text-white shadow-xs'
+                    : 'px-3.5 py-2 rounded-xl text-xs font-bold transition bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700';
+            });
+
+            if (mode === 'blitz') {
+                blitzDeck = [...entries].sort(() => Math.random() - 0.5).slice(0, 10);
+                blitzIdx = 0;
+            }
+            renderExpressionsModule();
+        }
+
+        function renderExpressionsModule() {
+            const filtered = getFilteredEntries();
+            document.getElementById('filteredCountBadge').textContent = `Showing ${filtered.length} of ${entries.length} entries`;
+            const ws = document.getElementById('labWorkspace');
+
+            if (labMode === 'grid') {
+                if (filtered.length === 0) {
+                    ws.innerHTML = `<div class="p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800"><p class="font-bold mb-3">No matching entries for current filters.</p><button type="button" onclick="document.getElementById('exprSearchInput').value=''; document.getElementById('exprTopicSelect').value='All'; document.getElementById('exprStatusSelect').value='All'; renderExpressionsModule();" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">Reset Filters</button></div>`;
+                    return;
+                }
+                ws.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` + filtered.map(item => {
+                    const statusBadge = item.status === 'Mastered'
+                        ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+                        : item.status === 'Practicing'
+                        ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                        : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                    const isRec = cardRecId === item.id;
+                    const recUrl = cardRecBlobs[item.id];
+                    const prosody = item.prosody || buildProsodyChunks(item.phrase);
+
+                    return `
+                        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 shadow-xs flex flex-col justify-between space-y-3">
+                            <div class="space-y-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">#${item.num}</span>
+                                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300">${esc(item.topic)}</span>
+                                        <button type="button" onclick="cycleStatus('${escAttr(item.id)}')" class="px-2 py-0.5 rounded-md text-[11px] font-bold ${statusBadge}">${item.status}</button>
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0 text-xs">
+                                        <button type="button" onclick="speakPhrase('${escAttr(item.phrase)}', 1.0)" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-teal-100 font-bold" title="Listen 1.0x">🔊 1.0x</button>
+                                        <button type="button" onclick="speakPhrase('${escAttr(item.phrase)}', 0.75)" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-100 font-bold" title="Slow 0.75x">🐢 0.75x</button>
+                                        <button type="button" onclick="toggleCardRec('${escAttr(item.id)}')" class="px-2 py-1 rounded-lg ${isRec ? 'bg-rose-600 text-white recording-dot' : 'bg-stone-100 dark:bg-slate-800'} font-bold" title="Record Voice">${isRec ? '⏹' : '🎙️'}</button>
+                                        <button type="button" onclick="openEditModal('${escAttr(item.id)}')" class="px-2 py-1 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800" title="Edit">✏️</button>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${esc(item.phrase)}</h3>
+
+                                <p class="text-[11px] font-mono text-slate-400 dark:text-slate-500">Prosody: ${esc(prosody)}</p>
+
+                                <div class="p-3 rounded-xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 space-y-1.5 text-xs sm:text-sm">
+                                    <p><strong class="text-teal-800 dark:text-teal-300 uppercase text-[11px] mr-1">Meaning:</strong>${esc(item.meaning)}</p>
+                                    <p class="italic text-slate-600 dark:text-slate-300"><strong class="not-italic text-indigo-700 dark:text-indigo-400 uppercase text-[11px] mr-1">Usage:</strong>“${esc(item.usage)}”</p>
+                                </div>
+
+                                ${recUrl ? `<audio controls src="${recUrl}" class="w-full h-8"></audio>` : ''}
+                            </div>
+                        </article>
+                    `;
+                }).join('') + `</div>`;
+            } else if (labMode === 'flashcards') {
+                const deck = filtered.length > 0 ? filtered : entries;
+                if (srsIndex >= deck.length) srsIndex = 0;
+                const item = deck[srsIndex];
+                const isRec = cardRecId === item.id;
+                const recUrl = cardRecBlobs[item.id];
+                const prosody = item.prosody || buildProsodyChunks(item.phrase);
+
+                ws.innerHTML = `
+                    <div class="max-w-2xl mx-auto space-y-4">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>3D SRS Flashcard ${srsIndex + 1} of ${deck.length} (#${item.num})</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="srsIndex = (srsIndex - 1 + ${deck.length}) % ${deck.length}; srsFlipped=false; renderExpressionsModule();" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700">← Prev</button>
+                                <button type="button" onclick="srsIndex = (srsIndex + 1) % ${deck.length}; srsFlipped=false; renderExpressionsModule();" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700">Next →</button>
+                            </div>
+                        </div>
+
+                        <div class="flashcard-perspective">
+                            <div onclick="srsFlipped=!srsFlipped; renderExpressionsModule();" class="flashcard-inner ${srsFlipped ? 'is-flipped' : ''} min-h-[290px] cursor-pointer">
+                                <div class="flashcard-face min-h-[290px] rounded-3xl bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-700 p-6 sm:p-8 shadow-md flex flex-col justify-between">
+                                    <div class="flex justify-between text-xs font-bold text-teal-700 dark:text-teal-400">
+                                        <span>FRONT • EXPRESSION #${item.num}</span>
+                                        <span>${esc(item.topic)}</span>
+                                    </div>
+                                    <p class="text-xl sm:text-2xl font-bold font-serif text-center my-4">${esc(item.phrase)}</p>
+                                    <div class="flex items-center justify-between text-xs">
+                                        <div class="flex gap-2">
+                                            <button type="button" onclick="event.stopPropagation(); speakPhrase('${escAttr(item.phrase)}', 1.0)" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">🔊 1.0x</button>
+                                            <button type="button" onclick="event.stopPropagation(); speakPhrase('${escAttr(item.phrase)}', 0.75)" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 font-bold">🐢 0.75x</button>
+                                            <button type="button" onclick="event.stopPropagation(); toggleCardRec('${escAttr(item.id)}')" class="px-3 py-1.5 rounded-lg ${isRec ? 'bg-rose-600 text-white' : 'bg-stone-100 dark:bg-slate-800'} font-bold">${isRec ? '⏹ Stop' : '🎙️ Record'}</button>
+                                        </div>
+                                        <span class="text-slate-400">Tap card to flip ↻</span>
+                                    </div>
+                                </div>
+
+                                <div class="flashcard-face flashcard-back absolute inset-0 min-h-[290px] rounded-3xl bg-teal-50/90 dark:bg-teal-950/80 border-2 border-teal-600 p-6 sm:p-8 shadow-md flex flex-col justify-between">
+                                    <div class="flex justify-between text-xs font-bold text-teal-800 dark:text-teal-300">
+                                        <span>BACK • MEANING, USAGE &amp; PROSODY</span>
+                                        <span>Status: ${item.status}</span>
+                                    </div>
+                                    <div class="space-y-2.5 my-2">
+                                        <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white"><span class="text-teal-800 dark:text-teal-300 uppercase text-xs mr-1.5">Meaning:</span>${esc(item.meaning)}</p>
+                                        <p class="text-xs sm:text-sm italic bg-white/85 dark:bg-slate-900/80 p-3 rounded-2xl border border-teal-200 dark:border-teal-800"><strong class="not-italic text-indigo-700 dark:text-indigo-400 uppercase text-xs mr-1.5">Usage:</strong>“${esc(item.usage)}”</p>
+                                        <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Prosody: ${esc(prosody)}</p>
+                                    </div>
+                                    <span class="text-xs text-right text-slate-500">Rate recall below ↓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${recUrl ? `<audio controls src="${recUrl}" class="w-full h-9"></audio>` : ''}
+
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" onclick="gradeSrs('${escAttr(item.id)}', 1, 'Practicing', ${deck.length})" class="py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-200 text-xs font-extrabold">Again (1d)</button>
+                            <button type="button" onclick="gradeSrs('${escAttr(item.id)}', 2, 'Practicing', ${deck.length})" class="py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-xs font-extrabold">Hard (2d)</button>
+                            <button type="button" onclick="gradeSrs('${escAttr(item.id)}', 4, 'Practicing', ${deck.length})" class="py-2.5 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-900 dark:text-teal-200 text-xs font-extrabold">Good (4d)</button>
+                            <button type="button" onclick="gradeSrs('${escAttr(item.id)}', 7, 'Mastered', ${deck.length})" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Easy (7d)</button>
+                        </div>
+                    </div>
+                `;
+            } else if (labMode === 'blitz') {
+                if (blitzIdx >= blitzDeck.length) {
+                    ws.innerHTML = `<div class="max-w-xl mx-auto p-8 rounded-3xl bg-white dark:bg-slate-900 text-center space-y-3"><h3 class="text-xl font-bold">⚡ 5-Second Blitz Finished!</h3><button type="button" onclick="setLabMode('blitz')" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">Run Again</button></div>`;
+                    return;
+                }
+                const item = blitzDeck[blitzIdx];
+                blitzSec = 5;
+                blitzShown = false;
+                const drawBlitz = () => {
+                    ws.innerHTML = `
+                        <div class="max-w-xl mx-auto p-6 rounded-3xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-center space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">⏱️ ${blitzSec}s Remaining (${blitzIdx + 1}/${blitzDeck.length})</span>
+                            <p class="text-base sm:text-lg font-bold font-serif">${esc(item.meaning)}</p>
+                            ${blitzShown ? `
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500 space-y-1.5">
+                                    <p class="text-base font-extrabold text-teal-800 dark:text-teal-300">#${item.num} ${esc(item.phrase)}</p>
+                                    <p class="text-xs italic text-slate-500">“${esc(item.usage)}”</p>
+                                </div>
+                                <button type="button" onclick="blitzIdx++; renderExpressionsModule();" class="px-5 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">Next Prompt →</button>
+                            ` : `<button type="button" onclick="clearInterval(blitzTimer); blitzShown=true; drawBlitzNow();" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Reveal Answer</button>`}
+                        </div>
+                    `;
+                };
+                window.drawBlitzNow = drawBlitz;
+                drawBlitz();
+                blitzTimer = setInterval(() => {
+                    blitzSec--;
+                    if (blitzSec <= 0) {
+                        clearInterval(blitzTimer);
+                        blitzShown = true;
+                    }
+                    drawBlitz();
+                }, 1000);
+            } else if (labMode === 'collocations') {
+                ws.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                            <h3 class="text-lg font-bold font-serif">🔗 Word Family &amp; Collocation Matrix</h3>
+                            ${COLLOCATION_MATRIX.map(c => `
+                                <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-1 text-xs">
+                                    <div class="flex justify-between font-bold">
+                                        <span class="text-teal-800 dark:text-teal-300 text-sm">${esc(c.root)}</span>
+                                        <span class="text-slate-500">${esc(c.family)}</span>
+                                    </div>
+                                    <p class="text-slate-600 dark:text-slate-300"><strong>Natural Collocations:</strong> ${esc(c.collocations)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                            <h3 class="text-lg font-bold font-serif">⚡ Collocation Snap Quiz</h3>
+                            ${COLLOCATION_SNAP_QUIZ.map((item, idx) => `
+                                <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-2 text-xs">
+                                    <p class="font-bold">${idx + 1}. ${esc(item.q)}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${item.opts.map((opt, oi) => `<button type="button" onclick="showToast('${oi === item.ans ? '✅ Natural Collocation!' : '❌ Unnatural pairing — try again.'}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 font-semibold">${esc(opt)}</button>`).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (labMode === 'cloze') {
+                ws.innerHTML = `<div class="max-w-2xl mx-auto space-y-3">` + TRAP_CLOZE_QUIZ.map((item, i) => `
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
+                        <p class="font-bold">${i + 1}. ${esc(item.prompt)}</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${item.opts.map((opt, oi) => `<button type="button" onclick="showToast('${oi === item.ans ? '✅ Exact C1 Precision!' : '❌ Grammar/preposition trap!'}')" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-teal-100 font-semibold text-xs">${esc(opt)}</button>`).join('')}
+                        </div>
+                    </div>
+                `).join('') + `</div>`;
+            }
+        }
+
+        function gradeSrs(id, days, status, deckLen) {
+            const item = entries.find(e => e.id === id);
+            if (item) {
+                item.interval = days;
+                item.status = status;
+                item.nextReview = Date.now() + days * 86400000;
+                item.lastReviewed = Date.now();
+                saveEntries();
+            }
+            srsIndex = (srsIndex + 1) % Math.max(1, deckLen);
+            srsFlipped = false;
+            renderExpressionsModule();
+        }
+
+        function cycleStatus(id) {
+            const item = entries.find(e => e.id === id);
+            if (!item) return;
+            const order = ['New', 'Practicing', 'Mastered'];
+            item.status = order[(order.indexOf(item.status) + 1) % 3];
+            item.lastReviewed = Date.now();
+            saveEntries();
+            renderExpressionsModule();
+        }
+
+        async function toggleCardRec(id) {
+            if (mediaRecorder && cardRecId === id) {
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Microphone recording unavailable in this browser.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const chunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                cardRecId = id;
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    cardRecBlobs[id] = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
+                    stream.getTracks().forEach(t => t.stop());
+                    mediaRecorder = null;
+                    cardRecId = null;
+                    skillMins.Speaking = (skillMins.Speaking || 0) + 2;
+                    saveProgress();
+                    renderExpressionsModule();
+                    showToast('Voice saved! Press play on the card to compare.');
+                };
+                mediaRecorder.start();
+                renderExpressionsModule();
+                showToast('Recording... tap ⏹ to stop.');
+            } catch (e) {
+                showToast('Microphone permission denied.');
+            }
+        }
+
+        // =====================================================================
+        // MODULE 3: LISTENING & SHADOWING
+        // =====================================================================
+        function renderDictation() {
+            const item = entries[dictationIdx % entries.length];
+            document.getElementById('dictationTopicBadge').textContent = `#${item.num} • ${item.topic}`;
+            document.getElementById('dictationInput').value = '';
+            document.getElementById('dictationResult').classList.add('hidden');
+        }
+
+        function nextDictation() {
+            dictationIdx = (dictationIdx + 1) % entries.length;
+            renderDictation();
+        }
+
+        function speakDictation(rate) {
+            const item = entries[dictationIdx % entries.length];
+            speakPhrase(item.usage, rate);
+        }
+
+        function gradeDictation() {
+            const item = entries[dictationIdx % entries.length];
+            const target = item.usage;
+            const typed = document.getElementById('dictationInput').value.trim();
+            if (!typed) return;
+            const userWords = new Set(typed.toLowerCase().replace(/[.,!?;:"'—-]/g, '').split(/\s+/));
+            const html = target.split(/\s+/).map(w => {
+                const clean = w.toLowerCase().replace(/[.,!?;:"'—-]/g, '');
+                return userWords.has(clean)
+                    ? `<span class="px-1 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold">${esc(w)}</span>`
+                    : `<span class="px-1 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold underline">${esc(w)}</span>`;
+            }).join(' ');
+            const box = document.getElementById('dictationResult');
+            box.classList.remove('hidden');
+            box.innerHTML = `<p class="leading-relaxed">${html}</p>`;
+            skillMins.Listening = (skillMins.Listening || 0) + 3;
+            saveProgress();
+        }
+
+        function revealDictation() {
+            const item = entries[dictationIdx % entries.length];
+            const box = document.getElementById('dictationResult');
+            box.classList.remove('hidden');
+            box.innerHTML = `<p class="font-bold">${esc(item.usage)}</p>`;
+        }
+
+        function renderShadowing() {
+            const item = entries[shadowingIdx % entries.length];
+            const prosody = item.prosody || buildProsodyChunks(item.phrase);
+            document.getElementById('shadowingPromptBox').innerHTML = `
+                <span class="text-[11px] font-bold uppercase text-teal-700 dark:text-teal-400">#${item.num} • ${esc(item.topic)}</span>
+                <p class="text-base font-bold">${esc(item.phrase)}</p>
+                <p class="text-[11px] font-mono text-slate-400">Chunking: ${esc(prosody)}</p>
+                <p class="text-xs italic text-slate-500">“${esc(item.usage)}”</p>
+            `;
+        }
+
+        function nextShadowingItem() {
+            shadowingIdx = (shadowingIdx + 7) % entries.length;
+            renderShadowing();
+        }
+
+        function speakShadowing(rate) {
+            const item = entries[shadowingIdx % entries.length];
+            speakPhrase(item.usage, rate);
+        }
+
+        async function toggleMicRecording() {
+            const btn = document.getElementById('micToggleBtn');
+            const label = document.getElementById('micStatusLabel');
+            const audio = document.getElementById('micPlaybackAudio');
+
+            if (isRecording && mediaRecorder) {
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Microphone unavailable.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    audio.src = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
+                    audio.classList.remove('hidden');
+                    stream.getTracks().forEach(t => t.stop());
+                    isRecording = false;
+                    btn.textContent = '● Start Recording';
+                    label.textContent = 'Ready to compare';
+                    skillMins.Speaking = (skillMins.Speaking || 0) + 3;
+                    saveProgress();
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                btn.textContent = '⏹ Stop Recording';
+                label.textContent = 'Recording...';
+            } catch (e) {
+                showToast('Microphone permission denied.');
+            }
+        }
+
+        // =====================================================================
+        // MODULE 4: ACTIVE READING & MULTI-CONTEXT
+        // =====================================================================
+        function toggleReadingCloze() {
+            readingClozeOn = !readingClozeOn;
+            document.getElementById('readingClozeBtn').textContent = readingClozeOn ? '👁️ Show Highlighted Phrases' : '🧩 Toggle Cloze Test Mode';
+            renderReading();
+        }
+
+        function renderReading() {
+            document.getElementById('readingPassagesContainer').innerHTML = C1_PASSAGES.map(p => {
+                let formatted = esc(p.text);
+                p.targets.forEach(t => {
+                    const re = new RegExp(`(${esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    if (readingClozeOn) {
+                        formatted = formatted.replace(re, `<input type="text" placeholder="type phrase..." class="inline-block w-40 px-2 py-0.5 mx-1 rounded border-b-2 border-amber-500 bg-amber-50 dark:bg-slate-800 text-xs font-bold">`);
+                    } else {
+                        formatted = formatted.replace(re, `<mark class="bg-teal-100 dark:bg-teal-900/70 text-teal-950 dark:text-teal-100 font-semibold px-1 rounded border-b-2 border-teal-500">$1</mark>`);
+                    }
+                });
+
+                return `
+                    <article class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300">${esc(p.topic)}</span>
+                                <h3 class="text-lg sm:text-xl font-bold font-serif mt-1">${esc(p.title)}</h3>
+                            </div>
+                            <button type="button" onclick="speakPhrase('${escAttr(p.text)}', 0.95)" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-bold">🔊 Listen</button>
+                        </div>
+                        <p class="font-serif leading-relaxed text-sm sm:text-base">${formatted}</p>
+                        <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 text-xs space-y-2">
+                            <p class="font-bold">Comprehension: ${esc(p.question)}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${p.options.map((opt, idx) => `<button type="button" onclick="showToast('${idx === p.answer ? '✅ Correct!' : '❌ Check the highlighted text.'}')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 font-semibold">${esc(opt)}</button>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderMultiContext() {
+            document.getElementById('multiContextContainer').innerHTML = MULTI_CONTEXT_DATA.map(m => `
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-1.5 text-xs">
+                    <h4 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">“${esc(m.phrase)}”</h4>
+                    <p><strong>💼 Work:</strong> ${esc(m.work)}</p>
+                    <p><strong>☕ Social:</strong> ${esc(m.social)}</p>
+                    <p><strong>🧭 Personal Story:</strong> ${esc(m.personal)}</p>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // MODULE 5: C1 GRAMMAR VAULT
+        // =====================================================================
+        function renderGrammar() {
+            document.getElementById('grammarGrid').innerHTML = grammarRules.map(g => `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 space-y-3">
+                    <h3 class="text-lg font-bold font-serif text-indigo-900 dark:text-indigo-300">${esc(g.title)}</h3>
+                    <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 font-mono text-xs">${esc(g.formula)}</div>
+                    ${g.band6 ? `<p class="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 text-xs"><strong>Band 6:</strong> ${esc(g.band6)}</p>` : ''}
+                    <p class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 text-xs sm:text-sm"><strong>Band 8+:</strong> ${esc(g.band8)}</p>
+                    ${g.quizQ ? `
+                        <div class="pt-2 border-t border-stone-100 dark:border-slate-800 text-xs space-y-1.5">
+                            <p class="font-bold">🎯 Interactive Drill: ${esc(g.quizQ)}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${g.quizOpts.map((opt, idx) => `<button type="button" onclick="showToast('${idx === g.quizAns ? '✅ Accurate C1 Structure!' : '❌ Try the other form.'}')" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-100 font-semibold">${esc(opt)}</button>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        function openGrammarModal() { document.getElementById('grammarModal').classList.remove('hidden'); }
+        function closeGrammarModal() { document.getElementById('grammarModal').classList.add('hidden'); }
+
+        function saveCustomGrammar(e) {
+            e.preventDefault();
+            grammarRules.unshift({
+                id: 'gm_' + Date.now(),
+                title: document.getElementById('gTitle').value.trim(),
+                formula: document.getElementById('gFormula').value.trim(),
+                band6: document.getElementById('gBand6').value.trim(),
+                band8: document.getElementById('gBand8').value.trim()
+            });
+            localStorage.setItem(GRAMMAR_KEY, JSON.stringify(grammarRules));
+            closeGrammarModal();
+            renderGrammar();
+            showToast('Custom C1 rule added!');
+        }
+
+        // =====================================================================
+        // MODULE 6: SPEAKING & WRITING STUDIO
+        // =====================================================================
+        function nextCueCard() {
+            cueIdx = (cueIdx + 1) % CUE_CARDS.length;
+            renderCueCard();
+        }
+
+        function renderCueCard() {
+            const c = CUE_CARDS[cueIdx];
+            document.getElementById('cueTag').textContent = c.tag;
+            document.getElementById('cueTitle').textContent = c.title;
+            document.getElementById('cueBullets').innerHTML = c.bullets.map(b => `<li>${esc(b)}</li>`).join('');
+            document.getElementById('part3TreeBox').innerHTML = c.part3.map((q, i) => `
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-700">
+                    <span class="font-extrabold text-indigo-700 dark:text-indigo-400">Follow-up ${i + 1}:</span>
+                    <p class="mt-0.5">${esc(q)}</p>
+                </div>
+            `).join('');
+        }
+
+        function setTimerPreset(sec, label) {
+            clearInterval(timerInt);
+            timerInt = null;
+            timerSec = sec;
+            document.getElementById('timerLabel').textContent = label;
+            document.getElementById('timerDisplay').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+            document.getElementById('timerStartBtn').textContent = '▶ Start';
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerStartBtn');
+            if (timerInt) {
+                clearInterval(timerInt);
+                timerInt = null;
+                btn.textContent = '▶ Start';
+            } else {
+                btn.textContent = '⏸ Pause';
+                timerInt = setInterval(() => {
+                    timerSec--;
+                    document.getElementById('timerDisplay').textContent = `${String(Math.floor(Math.max(0, timerSec) / 60)).padStart(2, '0')}:${String(Math.max(0, timerSec) % 60).padStart(2, '0')}`;
+                    if (timerSec <= 0) {
+                        clearInterval(timerInt);
+                        timerInt = null;
+                        btn.textContent = '▶ Start';
+                        showToast('Time is up!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function renderBuilder(mode) {
+            document.getElementById('bBtn_peel').className = mode === 'peel' ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700';
+            document.getElementById('bBtn_story').className = mode === 'story' ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-700 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700';
+            const steps = mode === 'peel'
+                ? ['1. Point', '2. Explain', '3. Example', '4. Link']
+                : ['1. Setting', '2. Crisis/Shift', '3. Action', '4. Lesson'];
+            document.getElementById('builderStepsGrid').innerHTML = steps.map(s => `<div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 font-bold text-teal-800 dark:text-teal-300">${s}</div>`).join('');
+        }
+
+        function renderDiscourseMarkers() {
+            document.getElementById('discourseButtonsRow').innerHTML = DISCOURSE_MARKERS.map(m => `
+                <button type="button" onclick="copyText('${escAttr(m)}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-xs font-semibold hover:border-teal-600">${esc(m)}</button>
+            `).join('');
+        }
+
+        function renderPreSpeakingChecklist() {
+            document.getElementById('preSpeakingChecklist').innerHTML = PRE_SPEAKING_CHECKS.map(c => `
+                <label class="flex items-start gap-2 p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 cursor-pointer">
+                    <input type="checkbox" class="mt-0.5 rounded">
+                    <span>${esc(c)}</span>
+                </label>
+            `).join('');
+        }
+
+        function renderToneShifter() {
+            const key = document.getElementById('toneRootSelect').value;
+            const list = TONE_LADDERS[key] || [];
+            document.getElementById('toneLadderBox').innerHTML = list.map(t => `
+                <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+                    <div class="flex justify-between font-bold">
+                        <span class="text-teal-800 dark:text-teal-300">${esc(t.word)}</span>
+                        <span class="text-[10px] uppercase text-slate-400">${esc(t.level)}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${esc(t.note)}</p>
+                </div>
+            `).join('');
+        }
+
+        function pickSynthesisTargets() {
+            synthesisTargets = [...entries].sort(() => Math.random() - 0.5).slice(0, 4);
+            document.getElementById('synthesisChips').innerHTML = synthesisTargets.map(t => `
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-xs font-bold text-teal-900 dark:text-teal-200">#${t.num} ${esc(t.phrase)}</span>
+            `).join('');
+            analyzeSynthesisText();
+        }
+
+        function analyzeSynthesisText() {
+            const text = document.getElementById('synthesisTextarea').value;
+            const words = text.trim().split(/\s+/).filter(Boolean);
+            const unique = new Set(words.map(w => w.toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean));
+            const variety = words.length > 0 ? Math.round((unique.size / words.length) * 100) : 0;
+
+            document.getElementById('synWordCount').textContent = words.length;
+            document.getElementById('synVarietyScore').textContent = `${variety}%`;
+
+            const lower = text.toLowerCase();
+            const hits = entries.filter(e => e.phrase.length >= 6 && lower.includes(e.phrase.toLowerCase()));
+            document.getElementById('synHitCount').textContent = hits.length;
+            document.getElementById('synDetectedList').innerHTML = hits.map(h => `
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold">✨ #${h.num} ${esc(h.phrase)}</span>
+            `).join('');
+        }
+
+        function renderPortfolio() {
+            document.getElementById('portfolioList').innerHTML = portfolioPairs.map(p => `
+                <div class="p-3 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 space-y-1">
+                    <p class="text-rose-700 dark:text-rose-400"><strong>Original:</strong> ${esc(p.orig)}</p>
+                    <p class="text-emerald-800 dark:text-emerald-300 font-semibold"><strong>Band 8+:</strong> ${esc(p.band8)}</p>
+                    ${p.note ? `<p class="text-[11px] text-slate-500">💡 ${esc(p.note)}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function openPairModal() { document.getElementById('pairModal').classList.remove('hidden'); }
+        function closePairModal() { document.getElementById('pairModal').classList.add('hidden'); }
+
+        function savePortfolioPair(e) {
+            e.preventDefault();
+            portfolioPairs.unshift({
+                orig: document.getElementById('pOrig').value.trim(),
+                band8: document.getElementById('pBand8').value.trim(),
+                note: document.getElementById('pNote').value.trim()
+            });
+            localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(portfolioPairs));
+            skillMins.Writing = (skillMins.Writing || 0) + 2;
+            saveProgress();
+            document.getElementById('pOrig').value = '';
+            document.getElementById('pBand8').value = '';
+            document.getElementById('pNote').value = '';
+            closePairModal();
+            renderPortfolio();
+            renderDashboard();
+            showToast('Transformation saved to Portfolio!');
+        }
+
+        // =====================================================================
+        // ADD / EDIT / BULK PASTE / EXPORT / IMPORT / TTS
+        // =====================================================================
+        function openAddModal() {
+            document.getElementById('addModalTitle').textContent = 'Add Custom Band 8+ Expression';
+            document.getElementById('editEntryId').value = '';
+            document.getElementById('inPhrase').value = '';
+            document.getElementById('inMeaning').value = '';
+            document.getElementById('inUsage').value = '';
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const item = entries.find(e => e.id === id);
+            if (!item) return;
+            document.getElementById('addModalTitle').textContent = `Edit Entry #${item.num}`;
+            document.getElementById('editEntryId').value = item.id;
+            document.getElementById('inPhrase').value = item.phrase;
+            document.getElementById('inTopic').value = item.topic;
+            document.getElementById('inStatus').value = item.status;
+            document.getElementById('inMeaning').value = item.meaning;
+            document.getElementById('inUsage').value = item.usage;
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() { document.getElementById('addModal').classList.add('hidden'); }
+
+        function saveSingleEntry(e) {
+            e.preventDefault();
+            const id = document.getElementById('editEntryId').value;
+            const phrase = document.getElementById('inPhrase').value.trim();
+            const topic = document.getElementById('inTopic').value;
+            const status = document.getElementById('inStatus').value;
+            const meaning = document.getElementById('inMeaning').value.trim();
+            const usage = document.getElementById('inUsage').value.trim();
+
+            if (id) {
+                const idx = entries.findIndex(x => x.id === id);
+                if (idx !== -1) entries[idx] = { ...entries[idx], phrase, topic, status, meaning, usage, prosody: buildProsodyChunks(phrase) };
+            } else {
+                const nextNum = entries.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1;
+                entries.unshift({
+                    id: 'lex_v11_' + Date.now(),
+                    num: nextNum,
+                    phrase,
+                    topic,
+                    meaning,
+                    usage,
+                    prosody: buildProsodyChunks(phrase),
+                    status,
+                    nextReview: Date.now(),
+                    interval: 1,
+                    reps: 0,
+                    ease: 2.5,
+                    lastReviewed: Date.now()
+                });
+            }
+            saveEntries();
+            populateTopicDropdowns();
+            closeAddModal();
+            renderExpressionsModule();
+            showToast('Entry saved!');
+        }
+
+        function openBulkModal() { document.getElementById('bulkModal').classList.remove('hidden'); }
+        function closeBulkModal() { document.getElementById('bulkModal').classList.add('hidden'); }
+
+        function runBulkImport() {
+            const raw = document.getElementById('bulkInputArea').value || '';
+            const existing = new Set(entries.map(e => e.phrase.toLowerCase()));
+            let nextNum = entries.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1;
+            let added = 0;
+
+            raw.split('\n').forEach(line => {
+                const clean = line.replace(/^\d+\.\s*/, '').trim();
+                if (!clean) return;
+                const parts = clean.split('|').map(p => p.trim());
+                const phrase = parts[0];
+                if (!phrase || existing.has(phrase.toLowerCase())) return;
+                existing.add(phrase.toLowerCase());
+                entries.unshift({
+                    id: 'lex_v11_bulk_' + Date.now() + '_' + added,
+                    num: nextNum++,
+                    phrase,
+                    topic: parts[1] || 'Discourse & Storytelling',
+                    meaning: parts[2] || 'Custom imported C1 / Band 8+ expression.',
+                    usage: parts[3] || `I use "${phrase}" naturally in context.`,
+                    prosody: buildProsodyChunks(phrase),
+                    status: 'New',
+                    nextReview: Date.now(),
+                    interval: 1,
+                    reps: 0,
+                    ease: 2.5,
+                    lastReviewed: Date.now()
+                });
+                added++;
+            });
+
+            saveEntries();
+            populateTopicDropdowns();
+            closeBulkModal();
+            renderExpressionsModule();
+            showToast(`Imported ${added} new entries!`);
+        }
+
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify({ entries, grammarRules, portfolioPairs, streakData, skillMins }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Lexicon_V11_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.entries) && data.entries.length > 0) {
+                        entries = data.entries;
+                        saveEntries();
+                    }
+                    if (Array.isArray(data.grammarRules)) {
+                        grammarRules = data.grammarRules;
+                        localStorage.setItem(GRAMMAR_KEY, JSON.stringify(grammarRules));
+                    }
+                    if (Array.isArray(data.portfolioPairs)) {
+                        portfolioPairs = data.portfolioPairs;
+                        localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(portfolioPairs));
+                    }
+                    if (data.streakData) {
+                        streakData = data.streakData;
+                    }
+                    if (data.skillMins) {
+                        skillMins = data.skillMins;
+                    }
+                    saveProgress();
+                    populateTopicDropdowns();
+                    renderExpressionsModule();
+                    renderDashboard();
+                    renderGrammar();
+                    renderPortfolio();
+                    showToast(`Restored ${entries.length} entries from backup!`);
+                } catch (err) {
+                    showToast('Invalid JSON backup file.');
+                }
+            };
+            r.readAsText(file);
+        }
+
+        function speakPhrase(text, rate = 1.0) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-GB';
+            u.rate = rate;
+            window.speechSynthesis.speak(u);
+        }
+
+        function copyText(txt) {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(`Copied: "${txt}"`); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        function escAttr(s) { return String(s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+        let toastT;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            el.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastT);
+            toastT = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2600);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
